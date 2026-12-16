@@ -12,8 +12,7 @@
   }
   function money(n) {
     var v = Math.round(+n || 0);
-    var s = v.toLocaleString('en-US');
-    return '৳' + bn(s);
+    return '৳' + bn(String(v));
   }
   function esc(s) {
     return String(s == null ? '' : s)
@@ -22,7 +21,7 @@
   }
   function stars(rating) {
     var r = Math.round(+rating || 0);
-    var out = '<span class="stars" style="color:#f5a623;letter-spacing:1px" aria-label="' + esc(rating) + ' স্টার">';
+    var out = '<span class="stars" style="color:#f5a623;letter-spacing:1px" aria-label="' + (+rating || 0).toFixed(1) + ' স্টার">';
     for (var i = 1; i <= 5; i++) out += (i <= r ? '★' : '☆');
     return out + '</span>';
   }
@@ -271,16 +270,16 @@
   function productCard(p) {
     var pct = discountPct(p);
     var wished = wishlist.map(String).indexOf(String(p.id)) !== -1;
-    var badge = pct > 0 ? '-' + bn(pct) + '%' : (p.badges && p.badges[0] ? p.badges[0] : '');
+    var badge = pct > 0 ? '-' + pct + '%' : (p.badges && p.badges[0] ? p.badges[0] : '');
     if ((+p.stock || 0) <= 0) badge = 'স্টক শেষ';
     return '<article class="product-card" data-product="' + esc(p.id) + '">' +
       '<div class="pc-img"><img src="' + esc(imgOf(p)) + '" alt="' + esc(p.name) + '" loading="lazy">' +
       (badge ? '<span class="pc-badge">' + esc(badge) + '</span>' : '') + '</div>' +
       '<div class="pc-body"><div class="pc-name">' + esc(p.name) + '</div>' +
-      '<div class="pc-rating">' + stars(p.rating) + ' ' + bn((+p.rating || 0).toFixed(1)) + ' <span class="rc">(' + bn(p.reviewCount || 0) + ')</span></div>' +
-      '<div><span class="pc-price">' + money(p.price) + '</span>' + (pct > 0 ? '<span class="pc-old">' + money(p.oldPrice) + '</span>' : '') + '</div>' +
-      '<div class="pc-actions"><button type="button" class="pc-heart' + (wished ? ' active' : '') + '" data-heart="' + esc(p.id) + '" aria-label="উইশলিস্ট">♥</button>' +
-      '<button type="button" class="pc-add" data-add="' + esc(p.id) + '"' + ((+p.stock || 0) <= 0 ? ' disabled' : '') + '>' + ((+p.stock || 0) <= 0 ? 'স্টক শেষ' : 'যোগ করুন') + '</button></div>' +
+      '<div class="pc-price-row"><span class="pc-price">' + money(p.price) + '</span>' + (pct > 0 ? '<span class="pc-old">' + money(p.oldPrice) + '</span>' : '') + '</div>' +
+      '<div class="pc-rating">' + stars(p.rating) + ' <span class="rc-num">' + (+p.rating || 0).toFixed(1) + ' • ' + (+p.reviewCount || 0) + ' রিভিউ</span></div>' +
+      '<div class="pc-actions"><button type="button" class="pc-heart' + (wished ? ' active' : '') + '" data-heart="' + esc(p.id) + '" aria-label="উইশলিস্ট"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 6.9 5.6 5 8 5c1.7 0 3.2.9 4 2.3C12.8 5.9 14.3 5 16 5c2.4 0 4.5 1.9 4.5 4.6 0 3.7-3.5 6.9-8.5 10.9z"/></svg></button>' +
+      '<button type="button" class="pc-add" data-add="' + esc(p.id) + '"' + ((+p.stock || 0) <= 0 ? ' disabled' : '') + '>' + ((+p.stock || 0) <= 0 ? 'স্টক শেষ' : '🛒 যোগ করুন') + '</button></div>' +
       '</div></article>';
   }
   function gridHTML(list) {
@@ -313,22 +312,25 @@
 
   /* ---------------- হোম ---------------- */
   function svgIcon(name) {
+    var st = 'fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
     var paths = {
-      flame: '<path d="M12 2c1 4-3 5-3 8a3 3 0 006 0c0-1-.5-2-.5-2s3 1.5 3 5a5.5 5.5 0 11-11 0c0-4 4-6 5.5-11z" fill="#ff7a1a"/>',
-      star: '<path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z" fill="#f5a623"/>',
-      gift: '<rect x="3" y="8" width="18" height="4" fill="#e91e63"/><rect x="5" y="12" width="14" height="9" fill="#f06292"/><rect x="11" y="8" width="2" height="13" fill="#fff"/><path d="M12 8c-4 0-5-4-2.5-5C11 2.3 12 5 12 8zm0 0c4 0 5-4 2.5-5C13 2.3 12 5 12 8z" fill="#e91e63"/>',
-      house: '<path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z" fill="#7cb342"/>',
-      hanger: '<path d="M12 3a2 2 0 012 2c0 1.5-2 1.8-2 3.5" stroke="#5e35b1" stroke-width="2" fill="none"/><path d="M12 9L2 19h20z" fill="none" stroke="#5e35b1" stroke-width="2"/>',
-      truck: '<path d="M2 6h12v10H2zM14 10h4l4 4v2h-8z" fill="#2e7d32"/><circle cx="6" cy="18" r="2" fill="#333"/><circle cx="18" cy="18" r="2" fill="#333"/>',
-      cash: '<rect x="2" y="6" width="20" height="12" rx="2" fill="#43a047"/><circle cx="12" cy="12" r="3" fill="#fff"/>',
-      ret: '<path d="M4 10a8 8 0 111 6" stroke="#1565c0" stroke-width="2.5" fill="none"/><path d="M3 4v6h6" stroke="#1565c0" stroke-width="2.5" fill="none"/>',
-      shield: '<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#6a1b9a"/><path d="M8.5 12l2.5 2.5 4.5-4.5" stroke="#fff" stroke-width="2" fill="none"/>'
+      flame: '<path d="M12 2.8c.6 2.8-.6 4.3-1.9 5.8C8.9 10 8 11.2 8 13a4 4 0 008 0c0-1.2-.5-2.3-1.1-3.2-.3 1-.9 1.7-1.7 2.1.3-2.9-.2-6.4-1.2-9.1zM12 21a6.5 6.5 0 01-6.5-6.5c0-2.7 1.6-4.6 3.2-6.6C10.3 5.9 11.6 4 12 2.8c.4 1.2 1.7 3.1 3.3 5.1 1.6 2 3.2 3.9 3.2 6.6A6.5 6.5 0 0112 21z" ' + st + '/>',
+      star: '<path d="M12 3.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.9l-5.4 2.8 1.2-5.9L3.4 9.7l6-.7z" ' + st + '/>',
+      gift: '<rect x="3.5" y="8" width="17" height="3.6" ' + st + '/><path d="M5.5 11.6V20h13v-8.4M12 8v12M12 8c-3.4 0-4.4-3.4-2.2-4.2C11.3 3.2 12 5.4 12 8zm0 0c3.4 0 4.4-3.4 2.2-4.2C12.7 3.2 12 5.4 12 8z" ' + st + '/>',
+      house: '<path d="M4 11l8-6.5L20 11M6 9.5V20h12V9.5M10 20v-5h4v5" ' + st + '/>',
+      hanger: '<path d="M12 4a1.8 1.8 0 011.8 1.8c0 1.3-1.8 1.6-1.8 3" ' + st + '/><path d="M12 9L3 18.5h18z" ' + st + '/>',
+      truck: '<path d="M2.5 6.5h11V16h-11zM13.5 10h3.6l3.4 3.4V16h-7" fill="#84CC16" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/><circle cx="6" cy="18" r="1.8" fill="#111827"/><circle cx="17" cy="18" r="1.8" fill="#111827"/>',
+      pin: '<path d="M12 21s-6.5-5.4-6.5-10.3A6.5 6.5 0 0112 4.5a6.5 6.5 0 016.5 6.2C18.5 15.6 12 21 12 21z" fill="#84CC16" stroke="#111827" stroke-width="1.6"/><circle cx="12" cy="10.8" r="2.3" fill="#fff"/>',
+      cash: '<rect x="2.5" y="6.5" width="19" height="11" rx="2" fill="#84CC16" stroke="#111827" stroke-width="1.6"/><circle cx="12" cy="12" r="2.8" fill="#fff"/>',
+      ret: '<path d="M5 9.5a7.5 7.5 0 111 6M4.5 4v5.5H10" stroke="#111827" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+      shield: '<path d="M12 3l7.5 2.8v5.7c0 4.6-3.2 8.3-7.5 10-4.3-1.7-7.5-5.4-7.5-10V5.8z" fill="#84CC16" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.8 12l2.2 2.2 4.2-4.2" stroke="#111827" stroke-width="2" fill="none" stroke-linecap="round"/>'
     };
     return '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">' + (paths[name] || paths.star) + '</svg>';
   }
   function storyRowHTML() {
-    var fashionImg = imgOf(products.filter(function (p) { return p.category === 'fashion'; })[0] || products[0] || {});
-    var lightImg = imgOf(products.filter(function (p) { return p.category === 'lights'; })[0] || products[1] || {});
+    var fashionCat = categories.filter(function (c) { return c.id === 'fashion'; })[0];
+    var fashionImg = (fashionCat && fashionCat.image) || imgOf(products.filter(function (p) { return p.category === 'fashion'; })[0] || products[0] || {});
+    var lightImg = imgOf(productById('p2') || products.filter(function (p) { return p.category === 'lights'; })[0] || products[1] || {});
     var items = [
       { label: 'নতুন', icon: '<span class="story-emoji">' + svgIcon('flame') + '</span>', action: 'new' },
       { label: 'বেস্টসেলার', icon: '<span class="story-emoji">' + svgIcon('star') + '</span>', action: 'popular' },
@@ -355,14 +357,20 @@
       var best = list.reduce(function (m, x) { return Math.max(m, discountPct(x)); }, 0);
       var avg = list.length ? (list.reduce(function (s, x) { return s + (+x.rating || 0); }, 0) / list.length) : 4.8;
       var reviews = list.reduce(function (s, x) { return s + (+x.reviewCount || 0); }, 0) || 122;
-      return '<a class="bento-tile ' + cls + '" href="#/category/' + esc(catId) + '"><img src="' + esc(img) + '" alt="' + esc(catName(catId) || fallbackName) + '">' +
-        (best > 0 ? '<span class="tile-badge">-' + bn(best) + '%</span>' : '') +
-        '<span class="tile-info"><span class="tile-name">' + esc(catName(catId) || fallbackName) + '</span><br>' +
-        '<span class="tile-rating">' + stars(avg) + ' ' + bn(avg.toFixed(1)) + ' • ' + bn(reviews) + ' রিভিউ</span></span></a>';
+      if (cls === 'bento-big') {
+        return '<a class="bento-tile ' + cls + '" href="#/category/' + esc(catId) + '"><img src="' + esc(img) + '" alt="' + esc(catName(catId) || fallbackName) + '">' +
+          (best > 0 ? '<span class="tile-badge">-' + best + '%</span>' : '') +
+          '<span class="tile-info"><span class="tile-name">' + esc(catName(catId) || fallbackName) + '</span><br>' +
+          '<span class="tile-rating">' + stars(avg) + ' ' + avg.toFixed(1) + ' • ' + reviews + ' রিভিউ</span></span></a>';
+      }
+      var shortNames = { 'lights': 'লাইট', 'fashion': 'পোশাক', 'gadgets': 'গ্যাজেট', 'kitchen': 'রান্নাঘর' };
+      return '<a class="bento-tile ' + cls + '" href="#/category/' + esc(catId) + '">' +
+        '<span class="tile-media"><img src="' + esc(img) + '" alt="' + esc(catName(catId) || fallbackName) + '"></span>' +
+        '<span class="tile-label">' + esc(shortNames[catId] || catName(catId) || fallbackName) + '</span></a>';
     }
-    return '<section class="section">' + sectionHead('ক্যাটাগরি', '#/shop') + '<div class="bento">' +
-      tile('home-decor', 'bento-big', 'হোম ডেকর') + tile('fashion', '', 'ফ্যাশন') + tile('lights', '', 'লাইট') +
-      tile('gadgets', 'bento-wide', 'গ্যাজেট') + tile('kitchen', '', 'কিচেন') + '</div></section>';
+    return '<section class="section">' + sectionHead('ক্যাটাগরি') + '<div class="bento">' +
+      tile('home-decor', 'bento-big', 'হোম ডেকর') + tile('fashion', 'bento-fashion', 'ফ্যাশন') + tile('lights', 'bento-lights', 'লাইট') +
+      tile('gadgets', 'bento-gadgets', 'গ্যাজেট') + tile('kitchen', 'bento-kitchen', 'কিচেন') + '</div></section>';
   }
   function flashTarget() {
     var t = settings.flashEnd ? new Date(settings.flashEnd) : null;
@@ -377,20 +385,21 @@
       var el = $('#flashCountdown'); if (!el) { clearInterval(countdownTimer); return; }
       var diff = Math.max(0, target - new Date());
       var h = Math.floor(diff / 3600000), m = Math.floor(diff % 3600000 / 60000), s = Math.floor(diff % 60000 / 1000);
-      el.textContent = bn(String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0'));
+      el.textContent = '🕐 শেষ হতে বাকি ' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
     }
     tick();
     countdownTimer = setInterval(tick, 1000);
   }
   function mascotSVG() {
+    /* ছোট 2D হাত-নাড়া স্টিকার (মকআপের মতো) */
     return '<svg viewBox="0 0 120 120" style="width:100%;height:auto;display:block" aria-hidden="true">' +
-      '<circle cx="60" cy="42" r="26" fill="#ffd9a0"/><circle cx="51" cy="40" r="3" fill="#333"/><circle cx="69" cy="40" r="3" fill="#333"/>' +
-      '<path d="M50 52q10 8 20 0" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>' +
-      '<path d="M34 32q26-24 52 0l-4-12q-22-12-44 0z" fill="#8bc34a"/>' +
-      '<rect x="38" y="68" width="44" height="34" rx="12" fill="#a3e635"/>' +
-      '<g><animateTransform attributeName="transform" type="rotate" values="0 82 72;-28 82 72;0 82 72" dur="1.2s" repeatCount="indefinite"/>' +
-      '<path d="M82 72l20-18" stroke="#ffd9a0" stroke-width="9" stroke-linecap="round"/><circle cx="104" cy="52" r="7" fill="#ffd9a0"/></g>' +
-      '<path d="M38 74L22 88" stroke="#ffd9a0" stroke-width="9" stroke-linecap="round"/></svg>';
+      '<path d="M38 108c-2-14-3-24-3-34 0-6 8-7 9-1l1 8V52c0-6 9-6 9 0v-16c0-7 10-7 10 0v14c0-6 9-6 9 0v18c0-5 8-5 8 1v22c0 10-4 17-9 22l-4 4H42z" fill="#FFDFC4" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>' +
+      '<circle cx="55" cy="88" r="3" fill="#111827"/><circle cx="70" cy="88" r="3" fill="#111827"/>' +
+      '<path d="M54 97c3 4 9 4 12 0" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="48" cy="94" r="4" fill="#F9A8D4"/><circle cx="78" cy="94" r="4" fill="#F9A8D4"/>' +
+      '<path d="M40 110h42v8H40z" fill="#84CC16" stroke="#111827" stroke-width="3"/>' +
+      '<path d="M18 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM100 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#FACC15"/>' +
+      '</svg>';
   }
   function renderHome() {
     var app = $('#app'); if (!app) return;
@@ -402,16 +411,16 @@
     var recentList = recent.map(productById).filter(Boolean).slice(0, 8);
     app.innerHTML =
       storyRowHTML() +
-      '<section class="hero"><img class="hero-img" src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=1200&q=80&auto=format&fit=crop" alt="">' +
-      '<div class="hero-blob"></div><div class="hero-body"><h1 class="hero-title">' + esc(settings.heroTitle || '') + '</h1><p class="hero-sub">' + esc(settings.heroSub || '') + '</p>' +
-      '<a class="hero-cta" href="#/shop">এখনই কিনুন →</a></div><div class="mascot">' + mascotSVG() + '</div></section>' +
+      '<div class="hero-wrap"><section class="hero"><img class="hero-img" src="https://images.unsplash.com/photo-1521783988139-89397d761dce?w=1200&q=80&auto=format&fit=crop" alt="">' +
+      '<div class="hero-blob"></div><div class="hero-body"><h1 class="hero-title">' + esc(settings.heroTitle || 'ঘরে আনুন আলোর জাদু!').replace('আলোর', '<br>আলোর') + '</h1><p class="hero-sub">' + esc(settings.heroSub || '') + '</p></div>' +
+      '<a class="hero-cta" href="#/shop?cat=lights">এখনই কিনুন →</a></section><div class="mascot">' + mascotSVG() + '</div></div>' +
       bentoHTML() +
       '<div class="trust-strip">' +
-      '<div class="trust-item"><span class="ti-icon">' + svgIcon('cash') + '</span><div><b>ক্যাশ অন ডেলিভারি</b><span>পণ্য হাতে পেয়ে টাকা দিন</span></div></div>' +
-      '<div class="trust-item"><span class="ti-icon">' + svgIcon('truck') + '</span><div><b>সারাদেশে ডেলিভারি</b><span>ঢাকায় ১-২ দিন, বাইরে ২-৪ দিন</span></div></div>' +
-      '<div class="trust-item"><span class="ti-icon">' + svgIcon('ret') + '</span><div><b>৭ দিনের রিটার্ন</b><span>ত্রুটিপূর্ণ পণ্য সহজে ফেরত</span></div></div>' +
-      '<div class="trust-item"><span class="ti-icon">' + svgIcon('shield') + '</span><div><b>নিরাপদ পেমেন্ট</b><span>বিকাশ, নগদ ও ক্যাশ অন ডেলিভারি</span></div></div></div>' +
-      '<section class="section"><div class="flash-head"><h2>⚡ ফ্ল্যাশ ডিল</h2><span class="countdown-pill" id="flashCountdown">০০:০০:০০</span></div>' + gridHTML(flash) + '</section>' +
+      '<div class="trust-item"><span class="ti-icon">' + svgIcon('truck') + '</span><b>ক্যাশ অন ডেলিভারি</b></div>' +
+      '<div class="trust-item"><span class="ti-icon">' + svgIcon('pin') + '</span><b>সারাদেশে ডেলিভারি</b></div>' +
+      '<div class="trust-item"><span class="ti-icon">' + svgIcon('ret') + '</span><b>সহজ রিটার্ন</b></div>' +
+      '<div class="trust-item"><span class="ti-icon">' + svgIcon('shield') + '</span><b>মান যাচাই</b></div></div>' +
+      '<section class="section"><div class="flash-head"><h2><span class="flash-bolt">⚡</span> Flash Deal</h2><span class="countdown-pill" id="flashCountdown">🕐 শেষ হতে বাকি 00:00:00</span></div>' + gridHTML(flash) + '</section>' +
       '<div class="strip-coupon">🎁 প্রথম অর্ডারে <b>FIRST100</b> কোডে ছাড়! <button type="button" class="btn btn-lime" data-copy-coupon="FIRST100">কপি করুন</button></div>' +
       '<section class="section">' + sectionHead('টপ সেলিং', '#/shop') + gridHTML(topSelling) + '</section>' +
       '<section class="section">' + sectionHead('নতুন এসেছে', '#/shop') + gridHTML(newArrivals) + '</section>' +
@@ -554,10 +563,10 @@
       }).join('') + '</div></div>' +
 
       '<h1 class="pd-title">' + esc(p.name) + '</h1>' +
-      '<div class="pd-rating-line"><span style="font-size:22px;font-weight:800">' + bn((+p.rating || 0).toFixed(1)) + '</span> ' + stars(p.rating) + ' <span>(' + bn(p.reviewCount || approvedReviews.length) + ' রিভিউ)</span></div>' +
+      '<div class="pd-rating-line"><span style="font-size:22px;font-weight:800">' + (+p.rating || 0).toFixed(1) + '</span> ' + stars(p.rating) + ' <span>(' + (+p.reviewCount || approvedReviews.length) + ' রিভিউ)</span></div>' +
       '<div class="pd-price-row"><span class="pd-price">' + money(p.price) + '</span>' + (pct > 0 ? '<span class="pc-old">' + money(p.oldPrice) + '</span> <span class="pc-badge" style="position:static">-' + bn(pct) + '%</span>' : '') + '</div>' +
 
-      '<div class="pd-section"><div class="rating-box"><div class="rating-big"><div class="rb-num">' + bn((+p.rating || 0).toFixed(1)) + '</div>' + stars(p.rating) + '<div>(' + bn(p.reviewCount || approvedReviews.length) + ' রিভিউ)</div></div>' +
+      '<div class="pd-section"><div class="rating-box"><div class="rating-big"><div class="rb-num">' + (+p.rating || 0).toFixed(1) + '</div>' + stars(p.rating) + '<div>(' + (+p.reviewCount || approvedReviews.length) + ' রিভিউ)</div></div>' +
       '<div class="rating-rows">' + [5, 4, 3, 2, 1].map(function (s, i) {
         return '<div class="rating-row"><span>' + bn(s) + '★</span><span class="rating-bar"><span class="rating-fill" style="display:block;width:' + dist[i] + '%"></span></span><span>' + bn(dist[i]) + '%</span></div>';
       }).join('') + '</div></div></div>' +
