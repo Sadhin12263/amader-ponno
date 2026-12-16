@@ -130,6 +130,25 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
 
+    // ---------- অর্ডার ইনডেক্স (orderIndex) ----------
+    // "আমার অর্ডার": ফোন নম্বরের হ্যাশ দিয়ে নিজের অর্ডার আইডির
+    // তালিকা পাওয়া যায়। ডকুমেন্টে শুধু আইডির তালিকা থাকে —
+    // নাম/ঠিকানা/নম্বর নয়। নতুন অর্ডারে তালিকায় একটি আইডি
+    // যোগ হয়; পুরোনো আইডি মোছা বা বদলানো যাবে না।
+    match /orderIndex/{phoneHash} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if request.resource.data.keys().hasOnly(['orderIds'])
+        && request.resource.data.orderIds is list
+        && request.resource.data.orderIds.size() == 1;
+      allow update: if request.resource.data.keys().hasOnly(['orderIds'])
+        && request.resource.data.orderIds is list
+        && request.resource.data.orderIds.hasAll(resource.data.orderIds)
+        && request.resource.data.orderIds.size() == resource.data.orderIds.size() + 1
+        && request.resource.data.orderIds.size() <= 200;
+      allow delete: if isAdmin();
+    }
+
     // ---------- লিড / কলব্যাক অনুরোধ (leads) ----------
     // ক্রেতা অনুরোধ পাঠাতে পারবে (phone থাকতে হবে), পড়া/বদল
     // শুধু অ্যাডমিন।
