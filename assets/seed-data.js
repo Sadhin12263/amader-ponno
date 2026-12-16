@@ -25,7 +25,7 @@ const ph = (label, initial, bg1, bg2) => {
 
 window.SEED = {
   // সিড বদলালে এই সংখ্যা বাড়ান — পুরোনো ব্রাউজারেও নতুন পণ্য/ছবি হালনাগাদ হবে
-  seedVersion: 3,
+  seedVersion: 4,
   // ---------- দোকানের সেটিংস ----------
   settings: {
     whatsapp: '8801XXXXXXXXX', // আসল WhatsApp নম্বর বসান (দেশের কোডসহ)
@@ -45,7 +45,7 @@ window.SEED = {
 
   // ---------- ক্যাটাগরি ----------
   categories: [
-    { id: 'home-decor', name: 'ঘর সাজানো', tagline: 'ঘরকে দিন নতুন প্রাণ', image: IMG('1521783988139-89397d761dce') },
+    { id: 'home-decor', name: 'ঘর সাজানো', tagline: 'ঘরকে দিন নতুন প্রাণ', image: IMG('1616594039964-ae9021a400a0') },
     { id: 'lights', name: 'লাইট ও ল্যাম্প', tagline: 'আলোয় ভরুক প্রতিটি কোণ', image: IMG('1513506003901-1e6a229e2d15') },
     { id: 'fashion', name: 'পোশাক', tagline: 'সবার জন্য স্টাইলিশ কালেকশন', image: IMG('1602810318383-e386cc2a3ccf') },
     { id: 'gadgets', name: 'গ্যাজেট', tagline: 'স্মার্ট জীবনের স্মার্ট সঙ্গী', image: IMG('1590658268037-6bf12165a8df') },
