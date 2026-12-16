@@ -65,25 +65,24 @@ p{margin:0}
   border-bottom:1px solid var(--line);
 }
 .logo{font-size:24px;font-weight:700;letter-spacing:-.3px;white-space:nowrap}
-.logo::first-letter{color:var(--lime-dark)}
+.logo::first-letter{color:inherit}
 .header-pills{display:flex;gap:8px;flex-shrink:0}
 .btn-whatsapp,.btn-messenger{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px;color:#fff;box-shadow:var(--shadow-sm)}
-.btn-whatsapp{background:var(--wa)}
-.btn-messenger{background:var(--ms)}
+.btn-whatsapp{background:var(--lime);color:#1A2E05}
+.btn-messenger{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
 .btn-whatsapp span,.btn-messenger span{white-space:nowrap}
 @media (max-width:420px){
-  .logo{font-size:20px}
-  .btn-whatsapp span{display:none} /* ছোট স্ক্রিনে শুধু আইকন */
-  .btn-whatsapp{padding:9px 11px}
-  .btn-messenger{padding:9px 12px;font-size:13px}
+  .logo{font-size:21px}
+  .btn-whatsapp{padding:8px 11px;font-size:12.5px}
+  .btn-messenger{padding:8px 11px;font-size:12.5px}
 }
 
 /* ---------- সার্চ ---------- */
 .search-wrap{position:relative;max-width:1100px;margin:14px auto 4px;padding:0 16px}
 .search-icon{position:absolute;left:30px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;z-index:2}
 #searchInput,.search-input{
-  width:100%;border:2px solid var(--ink);border-radius:999px;background:#fff;
-  padding:13px 18px 13px 44px;font-size:16px;outline:none;box-shadow:var(--shadow-sm);
+  width:100%;border:1px solid #ECEAE2;border-radius:999px;background:#F5F4EF;
+  padding:13px 18px 13px 44px;font-size:15.5px;outline:none;box-shadow:none;color:var(--ink);
 }
 #searchInput:focus,.search-input:focus{border-color:var(--lime-dark);box-shadow:0 0 0 4px var(--lime-soft)}
 .search-suggest{
@@ -109,7 +108,7 @@ p{margin:0}
 /* ---------- স্টোরি সারি (গোল ক্যাটাগরি) ---------- */
 .story-row{display:flex;gap:14px;overflow-x:auto;padding:14px 2px 6px;scrollbar-width:none}
 .story-row::-webkit-scrollbar{display:none}
-.story-item{display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0;width:72px;text-align:center}
+.story-item{display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0;width:66px;text-align:center;border:0;background:none;padding:0;appearance:none;-webkit-appearance:none}
 .story-ring{
   width:64px;height:64px;border-radius:50%;padding:3px;
   background:conic-gradient(from 210deg,var(--lime),var(--yellow),var(--lime-dark),var(--lime));
@@ -121,13 +120,13 @@ p{margin:0}
 /* ---------- হিরো ---------- */
 .hero{position:relative;margin-top:16px;border-radius:var(--radius-lg);overflow:hidden;background:#fff;box-shadow:var(--shadow);min-height:230px}
 .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero-blob{position:absolute;right:-40px;top:-50px;width:230px;height:230px;border-radius:50%;background:var(--violet);opacity:.9;filter:blur(2px)}
-.hero-body{position:relative;z-index:2;padding:26px 22px;max-width:78%}
-.hero-title{font-size:30px;font-weight:700;line-height:1.2}
+.hero-blob{position:absolute;left:-36px;top:50%;transform:translateY(-50%);width:68%;height:155%;border-radius:56% 44% 58% 42%/52% 46% 54% 48%;background:linear-gradient(115deg,#A3E635 0%,#84CC16 38%,#7C3AED 95%);opacity:.97;z-index:1}
+.hero-body{position:relative;z-index:2;padding:24px 20px;max-width:66%}
+.hero-title{font-size:29px;font-weight:700;line-height:1.18;color:#fff}
 .hero-title em{font-style:normal;color:var(--lime-dark)}
-.hero-sub{margin-top:8px;color:#3F3F46;font-weight:500;font-size:15.5px}
-.hero-cta{display:inline-flex;margin-top:16px;background:var(--ink);color:#fff;border-radius:999px;padding:12px 24px;font-weight:700;font-size:15px}
-.mascot{position:absolute;right:10px;bottom:4px;width:110px;z-index:3;transform:rotate(-4deg);filter:drop-shadow(0 8px 14px rgba(0,0,0,.22));pointer-events:none}
+.hero-sub{margin-top:8px;color:#fff;font-weight:600;font-size:12.5px;opacity:.96}
+.hero-cta{position:absolute;right:14px;bottom:14px;z-index:3;display:inline-flex;background:var(--lime);color:#1A2E05;border-radius:999px;padding:10px 18px;font-weight:700;font-size:14.5px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.mascot{position:absolute;right:-2px;bottom:-18px;width:68px;z-index:4;transform:rotate(-4deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.18));pointer-events:none}
 @media (min-width:760px){
   .hero{min-height:300px}
   .hero-title{font-size:42px}
@@ -167,7 +166,7 @@ p{margin:0}
 /* ---------- ফ্ল্যাশ সেল ---------- */
 .flash-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .flash-head h2{font-size:21px}
-.countdown-pill{background:var(--red);color:#fff;border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.countdown-pill{background:var(--lime);color:#1A2E05;border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
 .strip-coupon{margin-top:18px;background:var(--ink);color:#fff;border-radius:var(--radius);padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .strip-coupon b{color:var(--lime);font-size:18px;letter-spacing:1px}
 .strip-coupon .btn{background:var(--lime);color:#1A2E05;padding:8px 18px;font-size:14px}
@@ -489,3 +488,104 @@ p{margin:0}
 .admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .order-detail-grid{display:grid;gap:14px}
 @media (min-width:760px){.order-detail-grid{grid-template-columns:1fr 1fr}}
+
+/* ============================================================
+   মকআপ v2 হুবহু মিল (2026-12-16): ফোন-অ্যাপ কলাম + বেন্টো + কার্ড
+   ============================================================ */
+#app{max-width:560px}
+.site-header{max-width:560px;margin:0 auto;border-bottom:0;background:rgba(250,250,247,.96)}
+.search-wrap{max-width:560px}
+.logo{font-size:27px;color:var(--ink)}
+.bottom-nav{max-width:560px;left:50%;right:auto;transform:translateX(-50%);width:100%}
+.bn-item{color:#374151;font-size:11.5px}
+.bn-item.active{color:#65A30D;font-weight:700}
+.bn-item.active svg{color:#84CC16;fill:#84CC16}
+.story-ring{width:58px;height:58px;border-radius:50%;border:2.5px solid var(--lime);background:#fff;padding:2px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.story-ring img,.story-ring .story-emoji{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#fff;border:0;display:flex;align-items:center;justify-content:center}
+.story-item span{font-size:11.5px;font-weight:600}
+.story-item:focus-visible{outline:none}
+.story-item:focus-visible .story-ring{box-shadow:0 0 0 3px var(--lime-soft),0 0 0 5px var(--lime-dark)}
+.hero-wrap{position:relative;margin-top:12px}
+.hero{border-radius:24px;min-height:218px;overflow:hidden}
+.hero-title em{color:#fff}
+.section-head h2{font-size:20px}
+.bento{display:grid;gap:12px;grid-template-columns:1.08fr .55fr .55fr;grid-template-areas:"big fashion lights" "big gadgets gadgets" "kitchen kitchen kitchen"}
+.bento-big{grid-area:big;min-height:268px;border-radius:20px}
+.bento-fashion{grid-area:fashion}
+.bento-lights{grid-area:lights}
+.bento-gadgets{grid-area:gadgets}
+.bento-kitchen{grid-area:kitchen}
+.bento-tile:not(.bento-big){background:#fff;border-radius:20px;padding:8px 8px 4px;min-height:0;display:flex;flex-direction:column}
+.tile-media{display:block;border-radius:14px;overflow:hidden;background:#F3F1EA;aspect-ratio:4/3}
+.bento-gadgets .tile-media,.bento-kitchen .tile-media{aspect-ratio:16/6}
+.tile-media img{position:static;width:100%;height:100%;object-fit:cover}
+.tile-label{display:block;text-align:center;font-weight:600;font-size:14px;padding:7px 2px 5px}
+.tile-badge{left:auto;right:10px;top:10px}
+.bento-big .tile-name{font-size:20px}
+.tile-rating{color:#fff;font-size:12.5px}
+.tile-rating .stars{color:#FACC15}
+.trust-strip{background:#EFE9FB;border-radius:20px;padding:14px 6px;grid-template-columns:repeat(4,1fr);gap:2px}
+.trust-item{flex-direction:column;align-items:center;text-align:center;background:transparent;border:0;padding:4px 2px;gap:5px}
+.trust-item .ti-icon{width:34px;height:34px;background:transparent;border-radius:0}
+.trust-item b{font-size:11.5px;line-height:1.3}
+.flash-head{justify-content:space-between}
+.flash-head h2{font-size:20px}
+.flash-bolt{color:var(--lime)}
+.product-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+.product-card{border-radius:20px}
+.pc-img{margin:10px 10px 0;border-radius:16px;aspect-ratio:4/3}
+.pc-badge{left:auto;right:8px;top:8px}
+.pc-body{padding:10px 12px 12px;gap:2px}
+.pc-name{font-size:15.5px;font-weight:700;min-height:0}
+.pc-price{font-size:18px}
+.pc-old{font-size:13px}
+.pc-rating{font-size:12.5px;color:#374151;font-weight:600}
+.pc-rating .stars{color:#F59E0B}
+.pc-rating .rc-num{color:#374151}
+.pc-actions{justify-content:space-between;align-items:center;padding-top:8px}
+.pc-heart{width:auto;height:auto;border:0;background:none;color:#111827;padding:4px}
+.pc-heart.active{color:var(--red);background:none;border:0}
+.pc-heart.active svg{fill:#FECACA}
+.pc-add{flex:none;border-radius:999px;padding:9px 16px;font-size:13.5px}
+@media (min-width:761px){
+  .hero-title{font-size:34px}
+  .hero-body{padding:28px 24px;max-width:64%}
+  .mascot{width:74px;right:2px}
+}
+
+/* মকআপ মিল — দ্বিতীয় পাস (390px যাচাইয়ের পর) */
+.site-header{gap:8px;padding:12px 14px}
+.logo{font-size:24px}
+.btn-whatsapp,.btn-messenger{padding:8px 12px;font-size:13px;gap:6px}
+.btn-whatsapp svg,.btn-messenger svg{width:16px;height:16px}
+@media (max-width:430px){
+  .logo{font-size:21px}
+  .btn-whatsapp,.btn-messenger{padding:7px 9px;font-size:11.5px}
+}
+.story-row{gap:2px;justify-content:space-between;overflow-x:visible}
+.story-item{width:auto;flex:1}
+.story-ring{width:47px;height:47px}
+.story-item span{font-size:10.5px}
+.hero-blob{left:-24px;top:-14px;transform:none;width:64%;height:128%;border-radius:52% 48% 58% 42%/46% 52% 48% 54%}
+.hero-body{max-width:60%;padding:22px 18px}
+.hero-sub{font-size:11px;line-height:1.5}
+.hero-title{font-size:27px}
+.bento{grid-template-rows:132px 132px auto}
+.bento-tile:nth-child(2),.bento-tile:nth-child(3){grid-area:auto}
+.bento-fashion{grid-area:fashion}
+.bento-lights{grid-area:lights}
+.bento-gadgets{grid-area:gadgets}
+.bento-kitchen{grid-area:kitchen}
+.bento-big{min-height:276px}
+.tile-media{aspect-ratio:auto;height:84px}
+.bento-gadgets .tile-media,.bento-kitchen .tile-media{height:72px}
+.bento-big .tile-name{white-space:nowrap}
+.cart-drawer{visibility:hidden;transition:transform .45s cubic-bezier(.22,1.2,.36,1),visibility 0s .45s}
+.cart-drawer.open{visibility:visible;transition:transform .45s cubic-bezier(.22,1.2,.36,1)}
+
+/* মকআপ মিল — শেষ পাস */
+.hero-img{object-position:72% 50%}
+.hero-blob{left:-30px;top:-34px;width:62%;height:142%;border-radius:46% 54% 62% 38%/52% 44% 56% 48%;transform:rotate(-5deg)}
+.pc-name{min-height:44px}
+
+.hero-title,.hero-sub{text-shadow:0 1px 8px rgba(0,0,0,.18)}
