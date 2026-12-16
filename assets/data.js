@@ -158,7 +158,8 @@
       stats: { visits: {}, searches: [] },
       blocklist: [],
       orderSeq: 0,
-      seeded: true
+      seeded: true,
+      seedVersion: (window.SEED && window.SEED.seedVersion) || 1
     };
   }
 
@@ -167,7 +168,21 @@
       var raw = localStorage.getItem(DB_KEY);
       if (raw) {
         var db = JSON.parse(raw);
-        if (db && db.seeded) return db;
+        if (db && db.seeded) {
+          // সিডের নতুন সংস্করণ এলে পণ্য/ক্যাটাগরি/রিভিউ হালনাগাদ হয়,
+          // কিন্তু অর্ডার, কার্টের হিসাব আর অ্যাডমিনের সেটিংস অক্ষত থাকে।
+          var want = (window.SEED && window.SEED.seedVersion) || 1;
+          if ((db.seedVersion || 1) !== want) {
+            var fresh = buildDemoFromSeed();
+            db.products = fresh.products;
+            db.categories = fresh.categories;
+            db.reviews = fresh.reviews;
+            db.qna = fresh.qna;
+            db.seedVersion = want;
+            saveDemo(db);
+          }
+          return db;
+        }
       }
     } catch (e) { console.warn('[DB] Demo ডাটা পড়া যায়নি, নতুন করে সিড করা হচ্ছে।', e); }
     var fresh = buildDemoFromSeed();
