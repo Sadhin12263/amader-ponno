@@ -285,8 +285,8 @@
   function gridHTML(list) {
     return '<div class="product-grid">' + list.map(productCard).join('') + '</div>';
   }
-  function sectionHead(title, linkHash, linkText) {
-    return '<div class="section-head"><h2>' + esc(title) + '</h2>' + (linkHash ? '<a href="' + linkHash + '">' + esc(linkText || 'সব দেখুন') + ' →</a>' : '') + '</div>';
+  function sectionHead(title, linkHash, linkText, icon) {
+    return '<div class="section-head"><h2><span class="sh-chip" aria-hidden="true">' + (icon || '✦') + '</span>' + esc(title) + '</h2>' + (linkHash ? '<a href="' + linkHash + '">' + esc(linkText || 'সব দেখুন') + ' →</a>' : '') + '</div>';
   }
 
   /* ---------------- ফুটার ---------------- */
@@ -294,7 +294,7 @@
   function footerHTML() {
     return '<footer class="footer"><div class="logo">' + esc(settings.shopName || 'আমাদের পণ্য') + '</div>' +
       '<p>সারা দেশে ক্যাশ অন ডেলিভারি</p><nav class="footer-links">' +
-      '<a href="#/policies/shipping">ডেলিভারি নীতি</a><a href="#/policies/return">রিটার্ন নীতি</a>' +
+      '<a href="#/orders">আমার অর্ডার</a><a href="#/policies/shipping">ডেলিভারি নীতি</a><a href="#/policies/return">রিটার্ন নীতি</a>' +
       '<a href="#/policies/faq">সাধারণ জিজ্ঞাসা</a><a href="#/policies/about">আমাদের সম্পর্কে</a><a href="#/policies/contact">যোগাযোগ</a>' +
       '<a href="admin.html">অ্যাডমিন</a></nav>' +
       (isFirebase() ? '' : '<p>ডেমো সংস্করণ</p>') +
@@ -368,7 +368,7 @@
         '<span class="tile-media"><img src="' + esc(img) + '" alt="' + esc(catName(catId) || fallbackName) + '"></span>' +
         '<span class="tile-label">' + esc(shortNames[catId] || catName(catId) || fallbackName) + '</span></a>';
     }
-    return '<section class="section">' + sectionHead('ক্যাটাগরি') + '<div class="bento">' +
+    return '<section class="section">' + sectionHead('ক্যাটাগরি', null, null, '🛍️') + '<div class="bento">' +
       tile('home-decor', 'bento-big', 'হোম ডেকর') + tile('fashion', 'bento-fashion', 'ফ্যাশন') + tile('lights', 'bento-lights', 'লাইট') +
       tile('gadgets', 'bento-gadgets', 'গ্যাজেট') + tile('kitchen', 'bento-kitchen', 'কিচেন') + '</div></section>';
   }
@@ -411,7 +411,7 @@
     var recentList = recent.map(productById).filter(Boolean).slice(0, 8);
     app.innerHTML =
       storyRowHTML() +
-      '<div class="hero-wrap"><section class="hero"><img class="hero-img" src="https://images.unsplash.com/photo-1521783988139-89397d761dce?w=1200&q=80&auto=format&fit=crop" alt="">' +
+      '<div class="hero-wrap"><section class="hero"><div class="hero-imgwrap"><img class="hero-img" src="https://images.unsplash.com/photo-1521783988139-89397d761dce?w=1200&q=80&auto=format&fit=crop" alt=""></div>' +
       '<div class="hero-blob"></div><div class="hero-body"><h1 class="hero-title">' + esc(settings.heroTitle || 'ঘরে আনুন আলোর জাদু!').replace('আলোর', '<br>আলোর') + '</h1><p class="hero-sub">' + esc(settings.heroSub || '') + '</p></div>' +
       '<a class="hero-cta" href="#/shop?cat=lights">এখনই কিনুন →</a></section><div class="mascot">' + mascotSVG() + '</div></div>' +
       bentoHTML() +
@@ -420,12 +420,12 @@
       '<div class="trust-item"><span class="ti-icon">' + svgIcon('pin') + '</span><b>সারাদেশে ডেলিভারি</b></div>' +
       '<div class="trust-item"><span class="ti-icon">' + svgIcon('ret') + '</span><b>সহজ রিটার্ন</b></div>' +
       '<div class="trust-item"><span class="ti-icon">' + svgIcon('shield') + '</span><b>মান যাচাই</b></div></div>' +
-      '<section class="section"><div class="flash-head"><h2><span class="flash-bolt">⚡</span> Flash Deal</h2><span class="countdown-pill" id="flashCountdown">🕐 শেষ হতে বাকি 00:00:00</span></div>' + gridHTML(flash) + '</section>' +
-      '<div class="strip-coupon">🎁 প্রথম অর্ডারে <b>FIRST100</b> কোডে ছাড়! <button type="button" class="btn btn-lime" data-copy-coupon="FIRST100">কপি করুন</button></div>' +
-      '<section class="section">' + sectionHead('টপ সেলিং', '#/shop') + gridHTML(topSelling) + '</section>' +
-      '<section class="section">' + sectionHead('নতুন এসেছে', '#/shop') + gridHTML(newArrivals) + '</section>' +
-      (recentList.length ? '<section class="section">' + sectionHead('সম্প্রতি দেখেছেন') + gridHTML(recentList) + '</section>' : '') +
-      '<section class="section">' + sectionHead('সাধারণ জিজ্ঞাসা', '#/policies/faq', 'আরও') + faqHTML() + '</section>' +
+      '<section class="section section-tint-lime"><div class="flash-head"><h2><span class="flash-bolt">⚡</span> Flash Deal</h2><span class="countdown-pill" id="flashCountdown">🕐 শেষ হতে বাকি 00:00:00</span></div>' + gridHTML(flash) + '</section>' +
+      '<div class="strip-coupon"><div class="sc-text"><span class="sc-big">🎁 প্রথম অর্ডারে ১০০ টাকা ছাড়!</span><span class="sc-small">কোডটি কপি করে কার্টে বসান — ১০০০ টাকার বেশি অর্ডারে প্রযোজ্য</span></div><span class="sc-code">FIRST100</span><button type="button" class="btn sc-btn" data-copy-coupon="FIRST100">কপি করুন</button></div>' +
+      '<section class="section">' + sectionHead('টপ সেলিং', '#/shop', null, '🔥') + gridHTML(topSelling) + '</section>' +
+      '<section class="section section-tint-lav">' + sectionHead('নতুন এসেছে', '#/shop', null, '✨') + gridHTML(newArrivals) + '</section>' +
+      (recentList.length ? '<section class="section">' + sectionHead('সম্প্রতি দেখেছেন', null, null, '🕐') + gridHTML(recentList) + '</section>' : '') +
+      '<section class="section">' + sectionHead('সাধারণ জিজ্ঞাসা', '#/policies/faq', 'আরও', '❓') + faqHTML() + '</section>' +
       footerHTML();
     startCountdown();
   }
@@ -710,6 +710,11 @@
       return;
     }
     lastOrder = order;
+    // "আমার অর্ডার" পেজের জন্য এই ডিভাইসে অর্ডার আইডি + ফোন সেভ
+    var myIds = load('ap_my_orders', []);
+    if (myIds.indexOf(order.id) === -1) myIds.unshift(order.id);
+    save('ap_my_orders', myIds.slice(0, 50));
+    save('ap_my_phone', order.customer.phone);
     cart = []; save('ap_cart', cart); couponApplied = null; updateCartBadges(); renderCart();
     renderOrderSuccess(order);
   }
@@ -728,17 +733,125 @@
       '<p>অর্ডার নম্বর: <b>' + esc(order.id) + '</b></p><p>অবস্থা: অপেক্ষমাণ (Pending)</p><p>মোট: <b>' + money(order.total) + '</b></p>' +
       '<p>শীঘ্রই ফোনে নিশ্চিত করা হবে।</p>' +
       '<a class="btn btn-lime" href="' + esc(waLink(summary)) + '" target="_blank" rel="noopener">WhatsApp-এ অর্ডার পাঠান</a> ' +
-      '<a class="btn btn-ghost" href="#/track">অর্ডার ট্র্যাক করুন</a> <a class="btn btn-ghost" href="#/shop">আরও কেনাকাটা</a></div></section>' + footerHTML();
+      '<a class="btn btn-ghost" href="#/orders">আমার অর্ডার দেখুন</a> <a class="btn btn-ghost" href="#/shop">আরও কেনাকাটা</a></div></section>' + footerHTML();
   }
 
-  /* ---------------- ট্র্যাক ---------------- */
-  function renderTrack() {
-    var app = $('#app'); if (!app) return;
-    app.innerHTML = '<section class="section"><h2>অর্ডার ট্র্যাক করুন</h2>' +
-      '<form id="trackForm"><div class="form-field"><label>অর্ডার নম্বর</label><input class="input" name="orderId" required value="' + esc(lastOrder ? lastOrder.id : '') + '" placeholder="যেমন: AP12345678"></div>' +
-      '<div class="form-field"><label>মোবাইল নম্বর</label><input class="input" name="phone" required value="' + esc(lastOrder ? lastOrder.customer.phone : '') + '" placeholder="01XXXXXXXXX"></div>' +
-      '<button type="submit" class="btn btn-lime">ট্র্যাক করুন</button></form><div id="trackResult"></div></section>' + footerHTML();
+  /* ---------------- আমার অর্ডার + ট্র্যাক ---------------- */
+  var ORDER_STEPS = [['pending', 'অর্ডার গৃহীত'], ['preparing', 'প্রস্তুত হচ্ছে'], ['courier', 'কুরিয়ারে'], ['delivered', 'ডেলিভারি সম্পন্ন']];
+  function orderStepIndex(status) {
+    var s = String(status || 'pending').toLowerCase();
+    if (s === 'delivered') return 3;
+    if (s === 'shipped' || s === 'courier' || s === 'on_the_way') return 2;
+    if (s === 'confirmed' || s === 'packed' || s === 'preparing' || s === 'processing') return 1;
+    return 0;
   }
+  function paymentLabel(method) {
+    return { cod: 'ক্যাশ অন ডেলিভারি', bkash: 'বিকাশ', nagad: 'নগদ', rocket: 'রকেট', upay: 'উপায়' }[method] || method || 'ক্যাশ অন ডেলিভারি';
+  }
+  function statusPill(status) {
+    var s = String(status || 'pending').toLowerCase();
+    if (s === 'cancelled' || s === 'canceled') return '<span class="status-pill st-cancel">বাতিল</span>';
+    if (s === 'returned') return '<span class="status-pill st-cancel">ফেরত</span>';
+    if (s === 'delivered') return '<span class="status-pill st-done">ডেলিভারি সম্পন্ন</span>';
+    return '<span class="status-pill st-live">' + esc(ORDER_STEPS[orderStepIndex(s)][1]) + '</span>';
+  }
+  function orderTimelineHTML(status) {
+    var s = String(status || 'pending').toLowerCase();
+    if (s === 'cancelled' || s === 'canceled' || s === 'returned') {
+      return '<div class="order-cancel-note">↩️ এই অর্ডারটি ' + (s === 'returned' ? 'ফেরত এসেছে' : 'বাতিল হয়েছে') + '</div>';
+    }
+    var idx = orderStepIndex(s);
+    return '<div class="order-timeline">' + ORDER_STEPS.map(function (st, i) {
+      return '<div class="ot-step' + (i <= idx ? ' done' : '') + (i === idx ? ' current' : '') + '"><span class="ot-dot">' + (i < idx ? '✓' : (i === idx ? '●' : '')) + '</span><span class="ot-label">' + esc(st[1]) + '</span></div>';
+    }).join('<span class="ot-bar"></span>') + '</div>';
+  }
+  function myOrderCardHTML(o) {
+    var items = (o.items || []).map(function (it) {
+      return '<div class="mo-item">' + (it.image ? '<img src="' + esc(it.image) + '" alt="">' : '<span class="mo-thumb-ph">🛍️</span>') +
+        '<span class="mo-item-name">' + esc(it.name) + '</span><span class="mo-item-qty">× ' + bn(it.qty) + '</span>' +
+        '<span class="mo-item-price">' + money((+it.price || 0) * (+it.qty || 1)) + '</span></div>';
+    }).join('');
+    var totals = '';
+    if (o.subtotal || o.delivery || o.discount) {
+      totals = '<div class="mo-totals">' +
+        (o.subtotal ? '<span>সাবটোটাল ' + money(o.subtotal) + '</span>' : '') +
+        (o.discount ? '<span>ছাড় −' + money(o.discount) + '</span>' : '') +
+        (o.delivery ? '<span>ডেলিভারি ' + money(o.delivery) + '</span>' : '<span>ডেলিভারি ফ্রি</span>') + '</div>';
+    }
+    return '<article class="my-order-card"><div class="mo-head"><div><b>অর্ডার ' + esc(o.id) + '</b>' +
+      '<span class="mo-date">' + esc(fmtDate(o.createdAt)) + '</span></div>' + statusPill(o.status) + '</div>' +
+      '<div class="mo-items">' + items + '</div>' + totals +
+      '<div class="mo-foot"><span>পেমেন্ট: ' + esc(paymentLabel(o.paymentMethod)) + '</span><span class="mo-total">মোট ' + money(o.total) + '</span></div>' +
+      orderTimelineHTML(o.status) + '</article>';
+  }
+  function myOrdersEmptyHTML(msg) {
+    return '<div class="empty-state"><p style="font-size:44px">📦</p><p><b>' + esc(msg || 'এখনো কোনো অর্ডার নেই') + '</b></p>' +
+      '<p>অর্ডার করলে এখানেই সব দেখতে পাবেন। অন্য ফোন থেকে অর্ডার করে থাকলে মোবাইল নম্বর দিয়ে খুঁজুন।</p>' +
+      '<a class="btn btn-lime" href="#/shop">কেনাকাটা করুন</a></div>';
+  }
+  async function loadMyOrders() {
+    var box = $('#myOrdersList'); if (!box) return;
+    var ids = load('ap_my_orders', []);
+    var phone = load('ap_my_phone', '');
+    var orders = [];
+    try { orders = (await DB.getOrdersByIds(ids)) || []; } catch (e) {}
+    if (!orders.length && phone) {
+      try { orders = (await DB.listMyOrders(phone)) || []; } catch (e) {}
+      if (orders.length) save('ap_my_orders', orders.map(function (o) { return o.id; }));
+    }
+    if (!$('#myOrdersList')) return; // পেজ বদলে গেলে থামুন
+    box.innerHTML = orders.length ? orders.map(myOrderCardHTML).join('') : myOrdersEmptyHTML();
+  }
+  async function lookupMyOrders(form) {
+    var phone = String(new FormData(form).get('phone') || '').trim();
+    if (!/^01[3-9]\d{8}$/.test(phone)) { toast('সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)'); return; }
+    var box = $('#myOrdersList'); if (!box) return;
+    box.innerHTML = '<p class="mo-loading">আপনার অর্ডার খোঁজা হচ্ছে…</p>';
+    var orders = [];
+    try { orders = (await DB.listMyOrders(phone)) || []; } catch (e) {}
+    if (!$('#myOrdersList')) return;
+    if (orders.length) {
+      save('ap_my_phone', phone);
+      var ids = load('ap_my_orders', []);
+      orders.forEach(function (o) { if (ids.indexOf(o.id) === -1) ids.unshift(o.id); });
+      save('ap_my_orders', ids.slice(0, 50));
+      box.innerHTML = orders.map(myOrderCardHTML).join('');
+    } else {
+      box.innerHTML = myOrdersEmptyHTML('এই নম্বরে কোনো অর্ডার পাওয়া যায়নি');
+    }
+  }
+  function renderTrackPage(tab) {
+    var app = $('#app'); if (!app) return;
+    var active = tab === 'track' ? 'track' : 'orders';
+    var savedPhone = load('ap_my_phone', '') || (lastOrder ? lastOrder.customer.phone : '');
+    app.innerHTML = '<section class="section"><h2 class="page-title">আমার অর্ডার</h2>' +
+      '<div class="orders-tabs" role="tablist">' +
+      '<button type="button" class="orders-tab' + (active === 'orders' ? ' active' : '') + '" data-orders-tab="orders">📦 আমার অর্ডার</button>' +
+      '<button type="button" class="orders-tab' + (active === 'track' ? ' active' : '') + '" data-orders-tab="track">🚚 অর্ডার ট্র্যাক করুন</button></div>' +
+      '<div id="ordersTabPanel"' + (active === 'orders' ? '' : ' hidden') + '>' +
+      '<form id="myOrdersForm" class="mo-lookup"><div class="form-field"><label>মোবাইল নম্বর দিয়ে অর্ডার খুঁজুন</label>' +
+      '<div class="mo-lookup-row"><input class="input" name="phone" inputmode="tel" value="' + esc(savedPhone) + '" placeholder="01XXXXXXXXX">' +
+      '<button type="submit" class="btn btn-lime">খুঁজুন</button></div></div></form>' +
+      '<div id="myOrdersList"><p class="mo-loading">লোড হচ্ছে…</p></div></div>' +
+      '<div id="trackTabPanel"' + (active === 'track' ? '' : ' hidden') + '>' +
+      '<form id="trackForm"><div class="form-field"><label>অর্ডার নম্বর</label><input class="input" name="orderId" required value="' + esc(lastOrder ? lastOrder.id : '') + '" placeholder="যেমন: AP-1001"></div>' +
+      '<div class="form-field"><label>মোবাইল নম্বর</label><input class="input" name="phone" required value="' + esc(savedPhone) + '" placeholder="01XXXXXXXXX"></div>' +
+      '<button type="submit" class="btn btn-lime">ট্র্যাক করুন</button></form><div id="trackResult"></div></div>' +
+      '</section>' + footerHTML();
+    $$('[data-orders-tab]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var t = btn.getAttribute('data-orders-tab');
+        $$('[data-orders-tab]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        var op = $('#ordersTabPanel'), tp = $('#trackTabPanel');
+        if (op) op.hidden = t !== 'orders';
+        if (tp) tp.hidden = t !== 'track';
+        if (t === 'orders') loadMyOrders();
+      });
+    });
+    if (active === 'orders') loadMyOrders();
+  }
+  function renderTrack() { renderTrackPage('track'); }
+  function renderMyOrders() { renderTrackPage('orders'); }
   async function doTrack(form) {
     var fd = new FormData(form);
     var box = $('#trackResult');
@@ -860,7 +973,8 @@
     else if (parts[0] === 'category') { renderShop(decodeURIComponent(parts[1] || '')); routeKey = 'shop'; }
     else if (parts[0] === 'product') { renderProduct(decodeURIComponent(parts[1] || '')); routeKey = 'shop'; }
     else if (parts[0] === 'checkout') { renderCheckout(); routeKey = 'shop'; }
-    else if (parts[0] === 'track') { renderTrack(); routeKey = 'track'; }
+    else if (parts[0] === 'track') { renderTrackPage('orders'); routeKey = 'track'; }
+    else if (parts[0] === 'orders') { renderMyOrders(); routeKey = 'track'; }
     else if (parts[0] === 'wishlist') { renderWishlist(); routeKey = 'wishlist'; }
     else if (parts[0] === 'policies') { renderPolicy(parts[1] || 'about'); routeKey = 'home'; }
     else if (parts[0] === 'cart') { if (!$('#app').innerHTML.trim()) renderHome(); openCart(); routeKey = 'cart'; }
@@ -1063,6 +1177,7 @@
       var form = e.target;
       if (form.id === 'checkoutForm') placeOrder(form);
       else if (form.id === 'trackForm') doTrack(form);
+      else if (form.id === 'myOrdersForm') lookupMyOrders(form);
       else if (form.id === 'notifyForm') {
         var phone = String(new FormData(form).get('phone') || '').trim();
         if (!/^01[3-9]\d{8}$/.test(phone)) { toast('সঠিক মোবাইল নম্বর দিন'); return; }
