@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>অ্যাডমিন — আমাদের পণ্য</title>
+<meta name="robots" content="noindex, nofollow">
+<!-- ফন্ট: Hind Siliguri (বাংলা) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="admin-body">
+
+<!-- ===== অ্যাডমিন উপরের বার ===== -->
+<header class="admin-topbar">
+  <a class="logo" href="index.html">আমাদের পণ্য <span class="admin-tag">অ্যাডমিন</span></a>
+  <a class="btn btn-ghost" href="index.html">← স্টোরফ্রন্টে ফিরুন</a>
+</header>
+
+<!-- ===== অ্যাডমিন মূল জায়গা: JS এখানে লগইন / সেটআপ / ড্যাশবোর্ড বানায় ===== -->
+<div id="adminApp">
+  <div id="adminRoot">
+    <div class="admin-wrap">
+      <div class="admin-card admin-login">
+        <p>লোড হচ্ছে...</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="modalRoot"></div>
+
+<!-- ===== স্ক্রিপ্ট: ক্রম বদলাবেন না — seed → firebase config → data → admin ===== -->
+<script src="assets/seed-data.js"></script>
+<script src="assets/firebase-config.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>
