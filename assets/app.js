@@ -479,9 +479,9 @@
       '<section class="section"><h1 class="page-title">' + esc(heading) + '</h1>' +
       '<div class="filter-bar">' +
       '<input class="input" id="shopSearch" type="search" placeholder="পণ্য খুঁজুন…" value="' + esc(shopState.query) + '">' +
-      '<div class="filter-group"><button type="button" class="chip" data-price-preset="0-500">৳৫০০ এর নিচে</button><button type="button" class="chip" data-price-preset="500-1000">৳৫০০–১০০০</button><button type="button" class="chip" data-price-preset="1000-">৳১০০০+</button>' +
-      '<input class="input" id="priceMin" type="number" placeholder="সর্বনিম্ন" value="' + esc(shopState.min) + '" style="width:110px">' +
-      '<input class="input" id="priceMax" type="number" placeholder="সর্বোচ্চ" value="' + esc(shopState.max) + '" style="width:110px"></div>' +
+      '<div class="filter-group price-group"><button type="button" class="chip" data-price-preset="0-500">৳৫০০ এর নিচে</button><button type="button" class="chip" data-price-preset="500-1000">৳৫০০–১০০০</button><button type="button" class="chip" data-price-preset="1000-">৳১০০০+</button>' +
+      '<input class="input" id="priceMin" type="number" placeholder="সর্বনিম্ন দাম" value="' + esc(shopState.min) + '">' +
+      '<input class="input" id="priceMax" type="number" placeholder="সর্বোচ্চ দাম" value="' + esc(shopState.max) + '"></div>' +
       '<div class="filter-group">' +
       '<label class="chip' + (shopState.rating4 ? ' active' : '') + '"><input type="checkbox" id="fRating4"' + (shopState.rating4 ? ' checked' : '') + '> রেটিং ৪+</label>' +
       '<label class="chip' + (shopState.inStock ? ' active' : '') + '"><input type="checkbox" id="fInStock"' + (shopState.inStock ? ' checked' : '') + '> স্টকে আছে</label>' +
