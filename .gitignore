@@ -1,0 +1,19 @@
+# গোপন তথ্য কখনো রিপোতে যাবে না
+# (আগে API key ফাঁস হয়ে হ্যাক হওয়ার ঘটনা থেকে শিক্ষা — এই নিয়ম ভাঙা যাবে না)
+
+# লোকাল Firebase config (আসল config GitHub Actions Secret-এ থাকে)
+assets/firebase-config.local.js
+
+# পরিবেশ ভ্যারিয়েবল ও কী ফাইল
+.env
+.env.*
+*.key
+*.pem
+
+# Firebase/Google service account
+service-account*.json
+*firebase-adminsdk*.json
+
+# অন্যান্য
+.DS_Store
+node_modules/
