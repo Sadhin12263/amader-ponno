@@ -767,7 +767,7 @@
     var rows = list.map(function (r) {
       var p = productById(r.productId);
       return '<div class="admin-card">' +
-        '<p><strong>' + esc(r.name) + '</strong> · ' + esc(stars(r.rating)) + ' ' + bn(r.rating || 0) + '/৫' +
+        '<p><strong>' + esc(r.name) + '</strong> · ' + esc(stars(r.rating)) + ' ' + bn((+r.rating || 0).toFixed(1)) + '/৫' +
         (r.verified ? ' <span class="pill pill-confirmed">যাচাইকৃত ক্রেতা</span>' : '') +
         (p && p.demo ? ' <span class="pill">ডেমো পণ্য</span>' : '') + '</p>' +
         '<p>পণ্য: ' + esc(p ? p.name : r.productId) + ' · ' + fmtDateShort(r.date) + '</p>' +
