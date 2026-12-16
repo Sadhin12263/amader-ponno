@@ -1,0 +1,491 @@
+/* ============================================================
+   আমাদের পণ্য — মূল স্টাইলশিট
+   রঙ বদলাতে চাইলে নিচের :root-এর রঙগুলো বদলান।
+   ============================================================ */
+:root{
+  --bg:#FAFAF7;          /* পেজের পেছনের রঙ (অফ-হোয়াইট) */
+  --card:#FFFFFF;
+  --ink:#111111;         /* মূল কালো লেখা */
+  --muted:#6B7280;       /* হালকা ধূসর লেখা */
+  --line:#E7E5DE;
+  --lime:#84CC16;        /* প্রধান অ্যাকসেন্ট (লাইম সবুজ) */
+  --lime-dark:#65A30D;
+  --lime-soft:#ECFCCB;
+  --violet:#7C3AED;      /* শুধু হিরো ব্লবের জন্য */
+  --red:#EF4444;         /* ডিসকাউন্ট ব্যাজ */
+  --yellow:#FACC15;
+  --green-ok:#16A34A;
+  --wa:#25D366;          /* WhatsApp সবুজ */
+  --ms:#0084FF;          /* Messenger নীল */
+  --radius:18px;
+  --radius-lg:20px;
+  --shadow:0 6px 24px rgba(17,17,17,.07);
+  --shadow-sm:0 2px 10px rgba(17,17,17,.06);
+  --nav-h:68px;          /* নিচের ন্যাভের উচ্চতা */
+  --font:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden;max-width:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font);font-size:16px;line-height:1.55;
+  /* নিচে ন্যাভ + স্টিকি বারের জন্য জায়গা */
+  padding-bottom:calc(var(--nav-h) + 76px);
+}
+body.admin-body{padding-bottom:24px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--font);cursor:pointer}
+input,select,textarea{font-family:var(--font)}
+h1,h2,h3,h4{margin:0;line-height:1.3}
+p{margin:0}
+[hidden]{display:none!important}
+
+/* ---------- সাধারণ বাটন ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:10px 20px;font-weight:700;font-size:15px;background:var(--ink);color:#fff;transition:transform .15s,opacity .15s}
+.btn:active{transform:scale(.97)}
+.btn-lime{background:var(--lime);color:#1A2E05}
+.btn-lime:hover{background:var(--lime-dark);color:#fff}
+.btn-ghost{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.btn-danger{background:var(--red);color:#fff}
+.btn-lime-big{display:block;width:100%;border:0;border-radius:16px;background:var(--lime);color:#1A2E05;font-weight:700;font-size:18px;padding:16px 20px;box-shadow:0 8px 20px rgba(132,204,22,.35);transition:transform .15s,background .15s}
+.btn-lime-big:hover{background:var(--lime-dark);color:#fff}
+.btn-lime-big:active{transform:scale(.98)}
+.btn-lime-big:disabled{opacity:.5;cursor:not-allowed}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:7px 16px;font-weight:600;font-size:14px;white-space:nowrap}
+.chip.active{background:var(--ink);color:#fff}
+.chip-lime{background:var(--lime-soft);border-color:var(--lime-dark);color:#3F6212}
+
+/* ---------- হেডার ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 16px;background:rgba(250,250,247,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.logo{font-size:24px;font-weight:700;letter-spacing:-.3px;white-space:nowrap}
+.logo::first-letter{color:var(--lime-dark)}
+.header-pills{display:flex;gap:8px;flex-shrink:0}
+.btn-whatsapp,.btn-messenger{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px;color:#fff;box-shadow:var(--shadow-sm)}
+.btn-whatsapp{background:var(--wa)}
+.btn-messenger{background:var(--ms)}
+.btn-whatsapp span,.btn-messenger span{white-space:nowrap}
+@media (max-width:420px){
+  .logo{font-size:20px}
+  .btn-whatsapp span{display:none} /* ছোট স্ক্রিনে শুধু আইকন */
+  .btn-whatsapp{padding:9px 11px}
+  .btn-messenger{padding:9px 12px;font-size:13px}
+}
+
+/* ---------- সার্চ ---------- */
+.search-wrap{position:relative;max-width:1100px;margin:14px auto 4px;padding:0 16px}
+.search-icon{position:absolute;left:30px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;z-index:2}
+#searchInput,.search-input{
+  width:100%;border:2px solid var(--ink);border-radius:999px;background:#fff;
+  padding:13px 18px 13px 44px;font-size:16px;outline:none;box-shadow:var(--shadow-sm);
+}
+#searchInput:focus,.search-input:focus{border-color:var(--lime-dark);box-shadow:0 0 0 4px var(--lime-soft)}
+.search-suggest{
+  position:absolute;left:16px;right:16px;top:calc(100% + 8px);z-index:55;
+  background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.14);
+  overflow:hidden;max-height:60vh;overflow-y:auto;
+}
+.suggest-item{display:flex;align-items:center;gap:12px;padding:11px 14px;cursor:pointer;border-bottom:1px solid #F3F1EA}
+.suggest-item:last-child{border-bottom:0}
+.suggest-item:hover,.suggest-item.active{background:var(--lime-soft)}
+.suggest-item img{width:44px;height:44px;object-fit:cover;border-radius:10px;flex-shrink:0}
+.suggest-item .sg-name{font-weight:600;font-size:15px}
+.suggest-item .sg-price{color:var(--lime-dark);font-weight:700;font-size:14px}
+.suggest-empty{padding:16px;text-align:center;color:var(--muted)}
+
+/* ---------- মূল লেআউট ---------- */
+#app{max-width:1100px;margin:0 auto;padding:0 16px 24px}
+.section{margin-top:26px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.section-head h2{font-size:21px;font-weight:700}
+.section-head a{font-weight:700;color:var(--lime-dark);font-size:14px;white-space:nowrap}
+
+/* ---------- স্টোরি সারি (গোল ক্যাটাগরি) ---------- */
+.story-row{display:flex;gap:14px;overflow-x:auto;padding:14px 2px 6px;scrollbar-width:none}
+.story-row::-webkit-scrollbar{display:none}
+.story-item{display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0;width:72px;text-align:center}
+.story-ring{
+  width:64px;height:64px;border-radius:50%;padding:3px;
+  background:conic-gradient(from 210deg,var(--lime),var(--yellow),var(--lime-dark),var(--lime));
+  display:flex;align-items:center;justify-content:center;
+}
+.story-ring img,.story-ring .story-emoji{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#fff;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:26px}
+.story-item span{font-size:12.5px;font-weight:600;line-height:1.25}
+
+/* ---------- হিরো ---------- */
+.hero{position:relative;margin-top:16px;border-radius:var(--radius-lg);overflow:hidden;background:#fff;box-shadow:var(--shadow);min-height:230px}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-blob{position:absolute;right:-40px;top:-50px;width:230px;height:230px;border-radius:50%;background:var(--violet);opacity:.9;filter:blur(2px)}
+.hero-body{position:relative;z-index:2;padding:26px 22px;max-width:78%}
+.hero-title{font-size:30px;font-weight:700;line-height:1.2}
+.hero-title em{font-style:normal;color:var(--lime-dark)}
+.hero-sub{margin-top:8px;color:#3F3F46;font-weight:500;font-size:15.5px}
+.hero-cta{display:inline-flex;margin-top:16px;background:var(--ink);color:#fff;border-radius:999px;padding:12px 24px;font-weight:700;font-size:15px}
+.mascot{position:absolute;right:10px;bottom:4px;width:110px;z-index:3;transform:rotate(-4deg);filter:drop-shadow(0 8px 14px rgba(0,0,0,.22));pointer-events:none}
+@media (min-width:760px){
+  .hero{min-height:300px}
+  .hero-title{font-size:42px}
+  .hero-body{padding:40px 36px;max-width:60%}
+  .mascot{width:160px;right:26px}
+}
+
+/* ---------- বেন্টো গ্রিড ---------- */
+/* মোবাইল: বামে বড় টাইল (২ সারি), ডানে দুটি ছোট, নিচে চওড়া টাইল */
+.bento{display:grid;gap:12px;grid-template-columns:1.15fr 1fr;grid-template-areas:"big small1" "big small2" "wide wide"}
+.bento-tile{position:relative;border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:var(--shadow-sm);min-height:118px;display:block}
+.bento-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bento-big{grid-area:big;min-height:248px}
+.bento-wide{grid-area:wide;min-height:120px}
+.bento-tile:nth-child(2){grid-area:small1}
+.bento-tile:nth-child(3){grid-area:small2}
+.tile-badge{position:absolute;left:10px;top:10px;z-index:2;background:var(--red);color:#fff;font-weight:700;font-size:12px;border-radius:999px;padding:3px 10px}
+.tile-info{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.62));color:#fff}
+.tile-name{font-weight:700;font-size:15px;line-height:1.3}
+.bento-big .tile-name{font-size:18px}
+.tile-rating{font-size:12.5px;font-weight:600;color:var(--yellow)}
+.tile-price{font-weight:700;font-size:14px}
+.tile-price s{opacity:.75;font-weight:500;font-size:12.5px}
+@media (min-width:760px){
+  .bento{grid-template-columns:1.2fr 1fr 1fr;grid-template-areas:"big small1 wide" "big small2 wide"}
+  .bento-big{min-height:300px}
+}
+
+/* ---------- ট্রাস্ট স্ট্রিপ ---------- */
+.trust-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+.trust-item{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.trust-item .ti-icon{width:38px;height:38px;border-radius:12px;background:var(--lime-soft);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.trust-item b{display:block;font-size:14px}
+.trust-item span{font-size:12.5px;color:var(--muted);line-height:1.35;display:block}
+@media (min-width:760px){.trust-strip{grid-template-columns:repeat(4,1fr)}}
+
+/* ---------- ফ্ল্যাশ সেল ---------- */
+.flash-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.flash-head h2{font-size:21px}
+.countdown-pill{background:var(--red);color:#fff;border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.strip-coupon{margin-top:18px;background:var(--ink);color:#fff;border-radius:var(--radius);padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.strip-coupon b{color:var(--lime);font-size:18px;letter-spacing:1px}
+.strip-coupon .btn{background:var(--lime);color:#1A2E05;padding:8px 18px;font-size:14px}
+
+/* ---------- পণ্যের গ্রিড ও কার্ড ---------- */
+.product-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:640px){.product-grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+@media (min-width:960px){.product-grid{grid-template-columns:repeat(4,1fr)}}
+.product-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;position:relative}
+.pc-img{position:relative;aspect-ratio:1/1;overflow:hidden;background:#F3F1EA}
+.pc-img img{width:100%;height:100%;object-fit:cover}
+.pc-badge{position:absolute;left:8px;top:8px;background:var(--red);color:#fff;font-weight:700;font-size:12px;border-radius:999px;padding:3px 9px;z-index:2}
+.pc-body{padding:11px 12px 13px;display:flex;flex-direction:column;gap:3px;flex:1}
+.pc-name{font-weight:600;font-size:14.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:39px}
+.pc-price{font-weight:700;font-size:17px}
+.pc-old{color:var(--muted);text-decoration:line-through;font-weight:500;font-size:13.5px;margin-left:5px}
+.pc-rating{font-size:12.5px;color:#B45309;font-weight:600}
+.pc-rating .rc{color:var(--muted);font-weight:500}
+.pc-actions{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.pc-heart{width:40px;height:40px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#9CA3AF}
+.pc-heart.active{color:var(--red);border-color:var(--red);background:#FEF2F2}
+.pc-add{flex:1;border:0;border-radius:12px;background:var(--lime);color:#1A2E05;font-weight:700;font-size:14.5px;padding:10px 8px}
+.pc-add:active{transform:scale(.97)}
+.pc-add:disabled{background:#E5E7EB;color:var(--muted)}
+.stock-low{color:var(--red);font-weight:700;font-size:12.5px}
+.stock-out{color:var(--muted);font-weight:700;font-size:12.5px}
+
+/* ---------- ফিল্টার বার ---------- */
+.filter-bar{display:flex;flex-direction:column;gap:12px;margin:16px 0}
+.filter-group{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.filter-group::-webkit-scrollbar{display:none}
+.sort-select{border:2px solid var(--ink);border-radius:999px;padding:9px 16px;font-weight:600;background:#fff;font-size:14px;outline:none}
+.filter-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* ---------- পণ্যের পেজ ---------- */
+.pd-header{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(250,250,247,.95);backdrop-filter:blur(8px);padding:10px 2px;margin:0 -2px}
+.pd-back{width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:19px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pd-header .logo{font-size:20px}
+.pd-icons{display:flex;gap:8px;align-items:center}
+.icon-btn{position:relative;width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--ink)}
+.icon-btn.active{color:var(--red);border-color:var(--red)}
+.cart-badge{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--red);color:#fff;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.pd-gallery{margin-top:8px}
+.pd-main-img{position:relative;border-radius:var(--radius-lg);overflow:hidden;background:#F3F1EA;aspect-ratio:1/1;box-shadow:var(--shadow-sm)}
+.pd-main-img img,.pd-main-img video{width:100%;height:100%;object-fit:cover}
+.video-badge{position:absolute;top:12px;right:12px;background:rgba(17,17,17,.82);color:#fff;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700;z-index:2}
+.pd-thumbs{display:flex;gap:10px;margin-top:12px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.pd-thumbs::-webkit-scrollbar{display:none}
+.pd-thumb{width:68px;height:68px;border-radius:14px;overflow:hidden;border:3px solid transparent;flex-shrink:0;cursor:pointer;background:#F3F1EA;padding:0}
+.pd-thumb img{width:100%;height:100%;object-fit:cover}
+.pd-thumb.active{border-color:var(--lime)} /* সক্রিয় থাম্বে লাইম রিং */
+.pd-title{font-size:23px;font-weight:700;margin-top:16px}
+.pd-rating-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:7px;font-size:14px}
+.pd-rating-line .stars{color:#F59E0B;font-weight:700}
+.pd-price-row{display:flex;align-items:baseline;gap:10px;margin-top:10px;flex-wrap:wrap}
+.pd-price{font-size:28px;font-weight:700}
+.pd-section{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.pd-section h3{font-size:18px;margin-bottom:12px}
+.rating-box{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.rating-big{text-align:center}
+.rating-big .rb-num{font-size:40px;font-weight:700;line-height:1}
+.rating-rows{flex:1;min-width:200px}
+.rating-row{display:flex;align-items:center;gap:9px;font-size:13px;margin:4px 0}
+.rating-bar{flex:1;height:9px;background:#EEECE4;border-radius:99px;overflow:hidden}
+.rating-fill{height:100%;background:var(--yellow);border-radius:99px}
+.review-card{border-top:1px solid #F0EEE6;padding:14px 0}
+.review-card:first-of-type{border-top:0}
+.review-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.review-head b{font-size:15px}
+.verified-badge{display:inline-flex;align-items:center;gap:4px;background:#DCFCE7;color:var(--green-ok);font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px}
+.review-card p{margin-top:6px;color:#374151;font-size:14.5px}
+.review-imgs{display:flex;gap:8px;margin-top:8px}
+.review-imgs img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.qty-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+.qty-row .qr-label{font-weight:700}
+.qty-stepper{display:inline-flex;align-items:center;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff}
+.qty-stepper button{width:42px;height:42px;border:0;background:#fff;font-size:20px;font-weight:700}
+.qty-stepper button:active{background:var(--lime-soft)}
+.qty-stepper .qty-val{min-width:36px;text-align:center;font-weight:700;font-size:16px}
+.color-dots{display:flex;gap:10px;align-items:center}
+.color-dot{width:32px;height:32px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer;padding:0}
+.color-dot.active{box-shadow:0 0 0 3px var(--lime)}
+.variant-btn{border:2px solid var(--line);background:#fff;border-radius:12px;padding:9px 16px;font-weight:600;font-size:14.5px}
+.variant-btn.active{border-color:var(--lime-dark);background:var(--lime-soft)}
+.variant-btn:disabled{opacity:.45;text-decoration:line-through}
+.variant-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}
+.delivery-box{margin-top:16px;background:var(--lime-soft);border:1px solid #BEF264;border-radius:16px;padding:14px 16px;font-size:14.5px}
+.delivery-box b{color:#3F6212}
+.spec-table{width:100%;border-collapse:collapse;font-size:14.5px}
+.spec-table td{padding:9px 6px;border-bottom:1px solid #F0EEE6;vertical-align:top}
+.spec-table td:first-child{font-weight:700;width:38%;color:#374151}
+.qna-item{border-top:1px solid #F0EEE6;padding:13px 0}
+.qna-item:first-of-type{border-top:0}
+.qna-item .q{font-weight:700}
+.qna-item .a{color:#374151;margin-top:4px;font-size:14.5px}
+.related-row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:760px){.related-row{grid-template-columns:repeat(4,1fr)}}
+.combo-row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:760px){.combo-row{grid-template-columns:repeat(3,1fr)}}
+.notify-box{margin-top:14px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:16px;padding:14px 16px}
+.notify-box .nb-row{display:flex;gap:8px;margin-top:10px}
+.size-guide{font-size:14px;color:#374151}
+.size-guide table{width:100%;border-collapse:collapse;margin-top:10px}
+.size-guide th,.size-guide td{border:1px solid var(--line);padding:8px;text-align:center}
+.size-guide th{background:#F9F8F3}
+/* স্টিকি কেনা বার: নিচের ন্যাভের ঠিক উপরে */
+.sticky-buy{
+  position:fixed;left:0;right:0;bottom:var(--nav-h);z-index:45;
+  display:flex;align-items:center;gap:12px;
+  background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));
+}
+.sticky-buy .sb-price{font-size:21px;font-weight:700;white-space:nowrap}
+.sticky-buy .sb-old{color:var(--muted);text-decoration:line-through;font-size:13px;display:block;line-height:1.1}
+.sticky-buy .btn-lime-big{width:auto;flex:1;padding:14px 18px;font-size:16px}
+@media (min-width:760px){.sticky-buy{justify-content:center}.sticky-buy .btn-lime-big{max-width:380px}}
+
+/* ---------- কার্ট পপআপ (গুরুত্বপূর্ণ) ---------- */
+/* পেছনের পেজ দেখা যাবে; ড্রয়ার ডানদিক থেকে উড়ে আসবে — ফুল-স্ক্রিন নয় */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:80;opacity:0;transition:opacity .35s}
+.cart-overlay.open{opacity:1}
+.cart-drawer{
+  position:fixed;top:0;right:0;z-index:81;
+  width:min(88vw,420px);height:100dvh;
+  background:#fff;border-radius:22px 0 0 22px;box-shadow:-16px 0 44px rgba(0,0,0,.2);
+  transform:translateX(105%);transition:transform .45s cubic-bezier(.22,1.2,.36,1);
+  display:flex;flex-direction:column;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));
+  overflow-y:auto;overscroll-behavior:contain;
+}
+.cart-drawer.open{transform:translateX(0)}
+.cart-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cart-head h3{font-size:21px}
+.cart-close{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:16px;font-weight:700}
+.cart-illus{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:6px 10px 2px;margin-bottom:14px}
+.freebar-wrap{margin-bottom:14px}
+.freebar-text{font-size:13.5px;font-weight:600;margin-bottom:7px}
+.freebar-text b{color:var(--lime-dark)}
+.freebar{height:11px;background:#EEECE4;border-radius:99px;overflow:hidden}
+.freebar-fill{height:100%;width:0;background:linear-gradient(90deg,var(--lime),var(--lime-dark));border-radius:99px;transition:width .5s ease}
+.cart-items{display:flex;flex-direction:column;gap:12px}
+.cart-item{display:flex;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:10px}
+.ci-img{width:72px;height:72px;border-radius:12px;object-fit:cover;flex-shrink:0}
+.ci-info{flex:1;min-width:0}
+.ci-info .ci-name{font-weight:600;font-size:14.5px;line-height:1.35}
+.ci-info .ci-variant{font-size:12.5px;color:var(--muted)}
+.ci-info .ci-price{font-weight:700;margin-top:3px}
+.ci-qty{display:inline-flex;align-items:center;gap:2px;border:2px solid var(--ink);border-radius:999px;background:#fff;margin-top:6px}
+.ci-qty button{width:30px;height:30px;border:0;background:transparent;font-size:16px;font-weight:700}
+.ci-qty .qty-val{min-width:24px;text-align:center;font-weight:700;font-size:14px}
+.ci-remove{border:0;background:transparent;color:var(--red);font-size:13px;font-weight:700;padding:4px 2px}
+.coupon-row{display:flex;gap:8px;margin-top:16px}
+.coupon-row input{flex:1;min-width:0;border:2px dashed var(--lime-dark);border-radius:12px;padding:11px 13px;font-size:14.5px;outline:none;background:#FDFFF5;text-transform:uppercase}
+.coupon-row button{border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;padding:11px 18px}
+.coupon-msg{font-size:13px;margin-top:6px;font-weight:600}
+.cart-totals{margin-top:16px;border-top:2px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:7px}
+.total-row{display:flex;justify-content:space-between;font-size:15px}
+.total-row.grand{font-size:18px;font-weight:700;border-top:1px dashed var(--line);padding-top:9px;margin-top:3px}
+.total-row .disc{color:var(--green-ok);font-weight:700}
+#checkoutBtn{margin-top:16px}
+.continue-link{display:block;text-align:center;margin-top:13px;font-weight:700;color:var(--lime-dark);font-size:15px}
+
+/* ---------- হাত-অ্যানিমেশন ---------- */
+.hand-anim{
+  position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  background:rgba(250,250,247,.72);backdrop-filter:blur(2px);pointer-events:none;
+}
+.ha-text{font-weight:700;font-size:19px}
+.hand-anim .ha-hand,.hand-anim .ha-box,.hand-anim .ha-bag,.hand-anim .ha-item{transform-box:fill-box;transform-origin:center}
+.hand-anim.play .ha-hand{animation:haFold .9s ease forwards}
+.hand-anim.play .ha-item{animation:haFold .9s ease forwards}
+.hand-anim.play .ha-box{animation:haFly 1.15s .55s cubic-bezier(.5,-.2,.3,1.2) forwards}
+.hand-anim.play .ha-bag{animation:haBagBounce .55s 1.55s ease forwards}
+@keyframes haFold{
+  0%{transform:translate(0,0) rotate(0)}
+  40%{transform:translate(16px,10px) rotate(-6deg)}
+  70%{transform:translate(10px,16px) rotate(3deg) scale(.92)}
+  100%{transform:translate(12px,14px) scale(.9);opacity:.95}
+}
+@keyframes haFly{
+  0%{transform:translate(0,0) scale(1)}
+  35%{transform:translate(80px,-52px) rotate(10deg) scale(.9)}
+  70%{transform:translate(150px,-30px) rotate(-8deg) scale(.7)}
+  100%{transform:translate(178px,6px) rotate(0) scale(.45);opacity:0}
+}
+@keyframes haBagBounce{
+  0%{transform:scale(1)}
+  40%{transform:scale(1.18,.88)}
+  70%{transform:scale(.94,1.1)}
+  100%{transform:scale(1)}
+}
+
+/* ---------- টোস্ট ও মডাল ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(var(--nav-h) + 92px);transform:translate(-50%,16px);z-index:120;
+  background:var(--ink);color:#fff;border-radius:999px;padding:12px 22px;font-weight:600;font-size:14.5px;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.modal-card{background:#fff;border-radius:22px 22px 0 0;width:100%;max-width:520px;max-height:88dvh;overflow-y:auto;padding:22px;animation:modalUp .3s ease}
+@keyframes modalUp{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+@media (min-width:640px){.modal{align-items:center;padding:20px}.modal-card{border-radius:22px}}
+
+/* ---------- ফর্ম ও চেকআউট ---------- */
+.form-field{margin-bottom:14px}
+.form-field label,.field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.input,.select,textarea.input{
+  width:100%;border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px;outline:none;background:#fff;
+}
+.input:focus,.select:focus{border-color:var(--lime-dark);box-shadow:0 0 0 3px var(--lime-soft)}
+.input.err{border-color:var(--red)}
+.field-err{color:var(--red);font-size:12.5px;font-weight:600;margin-top:4px}
+.checkout-grid{display:grid;gap:16px;margin-top:16px}
+@media (min-width:860px){.checkout-grid{grid-template-columns:1.35fr 1fr;align-items:start}}
+.summary-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm)}
+.summary-card h3{margin-bottom:12px;font-size:17px}
+.pay-options{display:flex;flex-direction:column;gap:10px}
+.pay-option{display:flex;gap:11px;align-items:flex-start;border:2px solid var(--line);border-radius:14px;padding:13px 15px;cursor:pointer}
+.pay-option.active{border-color:var(--lime-dark);background:var(--lime-soft)}
+.pay-option input{margin-top:4px;accent-color:var(--lime-dark);width:18px;height:18px}
+.success-box{text-align:center;background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:34px 22px;margin-top:20px;box-shadow:var(--shadow-sm)}
+.success-box .sb-icon{font-size:54px}
+.success-box h2{font-size:24px;margin-top:8px}
+
+/* ---------- অর্ডার ট্র্যাকিং টাইমলাইন ---------- */
+.timeline{display:flex;flex-direction:column;margin-top:14px}
+.tl-step{display:flex;gap:14px;position:relative;padding-bottom:26px}
+.tl-step:last-child{padding-bottom:2px}
+.tl-step::before{content:"";position:absolute;left:15px;top:34px;bottom:0;width:3px;background:#E5E3DA;border-radius:3px}
+.tl-step:last-child::before{display:none}
+.tl-step.done::before{background:var(--lime)}
+.tl-dot{width:32px;height:32px;border-radius:50%;background:#EEECE4;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;z-index:1}
+.tl-step.done .tl-dot{background:var(--lime);color:#fff;box-shadow:0 0 0 2px var(--lime-dark)}
+.tl-step b{font-size:15.5px}
+.tl-step span{display:block;color:var(--muted);font-size:13px}
+
+/* ---------- অন্যান্য ---------- */
+.empty-state{text-align:center;padding:44px 20px;color:var(--muted)}
+.empty-state .es-icon{font-size:48px;margin-bottom:8px}
+.empty-state h3{color:var(--ink);font-size:19px;margin-bottom:6px}
+.skeleton{background:linear-gradient(100deg,#ECEAE2 40%,#F6F5EF 50%,#ECEAE2 60%);background-size:200% 100%;animation:skl 1.2s infinite;border-radius:var(--radius)}
+@keyframes skl{to{background-position:-200% 0}}
+.wishlist-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:760px){.wishlist-grid{grid-template-columns:repeat(4,1fr)}}
+.policy-page{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:16px;font-size:15px;color:#374151}
+.policy-page h2{color:var(--ink);margin:18px 0 8px;font-size:19px}
+.policy-page h2:first-child{margin-top:0}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.faq-item summary{padding:15px 17px;font-weight:700;cursor:pointer;list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item .faq-a{padding:0 17px 16px;color:#374151;font-size:14.5px}
+.footer{margin-top:40px;border-top:1px solid var(--line);padding:26px 4px 10px;color:var(--muted);font-size:14px}
+.footer .logo{color:var(--ink);font-size:21px}
+.footer-links{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0}
+.footer-links a{font-weight:600;color:#374151}
+.page-title{font-size:25px;font-weight:700;margin-top:18px}
+.back-link{display:inline-flex;gap:6px;font-weight:700;margin-top:12px}
+
+/* ---------- নিচের ন্যাভিগেশন ---------- */
+.bottom-nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:70;height:var(--nav-h);
+  background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(0,0,0,.06);
+  display:flex;padding-bottom:env(safe-area-inset-bottom,0px);
+}
+.bn-item{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;font-weight:600;color:#6B7280}
+.bn-item.active{color:var(--lime-dark)}
+.bn-item.active svg{transform:translateY(-1px)}
+.bn-badge{position:absolute;top:8px;left:calc(50% + 4px);min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+
+/* ============================================================
+   অ্যাডমিন প্যানেল
+   ============================================================ */
+.admin-topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:rgba(250,250,247,.95);border-bottom:1px solid var(--line)}
+.admin-tag{font-size:12px;background:var(--violet);color:#fff;border-radius:999px;padding:2px 10px;vertical-align:middle;font-weight:700}
+.admin-wrap{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+.admin-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm);margin-bottom:16px}
+.admin-login{max-width:420px;margin:44px auto}
+.admin-login h2{font-size:23px;margin-bottom:6px}
+.admin-login p{color:var(--muted);font-size:14px;margin-bottom:16px}
+.admin-layout{display:grid;gap:16px}
+@media (min-width:860px){.admin-layout{grid-template-columns:210px 1fr;align-items:start}}
+.admin-side{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow-sm)}
+.admin-nav{display:flex;gap:6px;flex-wrap:wrap}
+@media (min-width:860px){.admin-nav{flex-direction:column}}
+.admin-nav a{padding:10px 14px;border-radius:12px;font-weight:600;font-size:14.5px;color:#374151}
+.admin-nav a:hover{background:#F6F5EF}
+.admin-nav a.active{background:var(--lime-soft);color:#3F6212;font-weight:700}
+.admin-main{min-width:0}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+@media (min-width:760px){.stat-grid{grid-template-columns:repeat(4,1fr)}}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-sm)}
+.stat-card .sc-label{font-size:13px;color:var(--muted);font-weight:600}
+.stat-card .sc-num{font-size:26px;font-weight:700;line-height:1.2}
+.stat-card .sc-sub{font-size:12.5px;color:var(--muted)}
+.admin-table{width:100%;border-collapse:collapse;font-size:14px}
+.admin-table th,.admin-table td{padding:10px 9px;border-bottom:1px solid #F0EEE6;text-align:left;vertical-align:top}
+.admin-table th{font-size:12.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.3px;background:#FBFAF6}
+.table-wrap{overflow-x:auto}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;white-space:nowrap}
+.pill-pending{background:#FEF3C7;color:#92400E}
+.pill-confirmed{background:#DBEAFE;color:#1E40AF}
+.pill-packed{background:#EDE9FE;color:#5B21B6}
+.pill-shipped{background:#E0E7FF;color:#3730A3}
+.pill-delivered{background:#DCFCE7;color:#166534}
+.pill-cancelled{background:#FEE2E2;color:#991B1B}
+.pill-returned{background:#F3F4F6;color:#374151}
+.risk-high{color:var(--red);font-weight:700}
+.risk-med{color:#D97706;font-weight:700}
+.risk-low{color:var(--green-ok);font-weight:700}
+.form-grid{display:grid;gap:13px}
+@media (min-width:640px){.form-grid{grid-template-columns:1fr 1fr}.form-grid .full{grid-column:1/-1}}
+.field{min-width:0}
+.chart-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm);margin-bottom:16px}
+.chart-box h3{margin-bottom:12px;font-size:16px}
+.banner-warn{background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;border-radius:14px;padding:13px 16px;font-weight:600;font-size:14px;margin-bottom:14px}
+.banner-err{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;border-radius:14px;padding:13px 16px;font-weight:600;font-size:14px;margin-bottom:14px}
+.lock-msg{text-align:center;padding:34px 20px;color:var(--muted)}
+.lock-msg .lm-icon{font-size:44px;margin-bottom:8px}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.order-detail-grid{display:grid;gap:14px}
+@media (min-width:760px){.order-detail-grid{grid-template-columns:1fr 1fr}}
