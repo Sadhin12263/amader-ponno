@@ -440,6 +440,17 @@
     o.updatedAt = ts;
     o.items = o.items || [];
     o.total = Number(o.total) || 0;
+    o.phoneHash = hash;
+    // "আমার অর্ডার" পেজের জন্য পাবলিক-নিরাপদ সারসংক্ষেপ (নাম/ঠিকানা ছাড়া)
+    var statusSummary = {
+      phoneHash: hash, status: o.status, total: o.total,
+      subtotal: Number(o.subtotal) || 0, delivery: Number(o.delivery) || 0, discount: Number(o.discount) || 0,
+      paymentMethod: (o.payment && o.payment.method) || 'cod',
+      items: o.items.map(function (it) {
+        return { productId: itemProductId(it), name: it.name || '', price: Number(it.price) || 0, qty: itemQty(it), image: it.image || '' };
+      }),
+      createdAt: ts, updatedAt: ts
+    };
 
     if (mode === 'firebase') {
       try {
@@ -453,11 +464,14 @@
           existing = await fbDb.collection('orders').doc(id).get();
         }
         o.id = id;
-        var statusDoc = { id: id, phoneHash: hash, status: o.status, total: o.total, createdAt: ts, updatedAt: ts };
+        var statusDoc = Object.assign({ id: id }, statusSummary);
         // যেসব পণ্য Firestore-এ আছে, সেগুলোর স্টক কমানো হবে
         var batch = fbDb.batch();
         batch.set(fbDb.collection('orders').doc(id), o);
         batch.set(fbDb.collection('orderStatus').doc(id), statusDoc);
+        // ফোন নম্বর দিয়ে "আমার অর্ডার" খোঁজার ইনডেক্স (শুধু অর্ডার আইডির তালিকা)
+        batch.set(fbDb.collection('orderIndex').doc(hash),
+          { orderIds: window.firebase.firestore.FieldValue.arrayUnion(id) }, { merge: true });
         var FieldValue = window.firebase.firestore.FieldValue;
         for (var i = 0; i < o.items.length; i++) {
           var pid = itemProductId(o.items[i]);
@@ -479,7 +493,7 @@
     db.orderSeq = (db.orderSeq || 0) + 1;
     o.id = 'AP-' + (1000 + db.orderSeq);
     db.orders.push(o);
-    db.orderStatus[o.id] = { id: o.id, phoneHash: hash, status: o.status, total: o.total, createdAt: ts, updatedAt: ts };
+    db.orderStatus[o.id] = Object.assign({ id: o.id }, statusSummary);
     o.items.forEach(function (item) {
       var pid = itemProductId(item);
       var prod = db.products.filter(function (p) { return p.id === pid; })[0];
@@ -506,6 +520,71 @@
     }
     if (!entry || entry.phoneHash !== hash) return null;
     return { status: entry.status, total: entry.total, createdAt: entry.createdAt, updatedAt: entry.updatedAt };
+  };
+
+  // ---------- আমার অর্ডার (কাস্টমারের নিজের অর্ডার তালিকা) ----------
+  // ফেরত দেয়: [{id, createdAt, status, total, subtotal, delivery, discount,
+  //   paymentMethod, items:[{productId,name,price,qty,image}]}] — নতুন আগে।
+  function normalizeMyOrder(src) {
+    if (!src) return null;
+    return {
+      id: src.id,
+      createdAt: src.createdAt || '',
+      status: src.status || 'pending',
+      total: Number(src.total) || 0,
+      subtotal: Number(src.subtotal) || 0,
+      delivery: Number(src.delivery) || 0,
+      discount: Number(src.discount) || 0,
+      paymentMethod: src.paymentMethod || (src.payment && src.payment.method) || 'cod',
+      items: (src.items || []).map(function (it) {
+        return { productId: itemProductId(it), name: it.name || '', price: Number(it.price) || 0, qty: itemQty(it), image: it.image || '' };
+      })
+    };
+  }
+  function sortNewest(list) {
+    return list.filter(Boolean).sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
+  }
+
+  // ফোন নম্বর দিয়ে কাস্টমারের সব অর্ডার (হ্যাশ মিলিয়ে, নম্বর কোথাও পাঠানো হয় না)।
+  DB.listMyOrders = async function (phone) {
+    var hash = await phoneHash(phone);
+    if (mode === 'firebase') {
+      try {
+        var idx = await fbDb.collection('orderIndex').doc(hash).get();
+        var ids = (idx.exists && idx.data().orderIds) || [];
+        var out = [];
+        for (var i = 0; i < ids.length; i++) {
+          var doc = await fbDb.collection('orderStatus').doc(ids[i]).get();
+          if (doc.exists && doc.data().phoneHash === hash) out.push(normalizeMyOrder(docToObj(doc)));
+        }
+        return sortNewest(out);
+      } catch (e) { throw fbError(e, 'আপনার অর্ডার লোড করা যায়নি। আবার চেষ্টা করুন।'); }
+    }
+    var db = loadDemo();
+    var mine = db.orders.filter(function (o) {
+      var st = db.orderStatus[o.id];
+      return st && st.phoneHash === hash;
+    });
+    return sortNewest(clone(mine).map(normalizeMyOrder));
+  };
+
+  // এই ডিভাইসে সেভ করা অর্ডার আইডিগুলোর বিবরণ (ফোন লাগে না — নিজের ডিভাইস)।
+  DB.getOrdersByIds = async function (ids) {
+    var wanted = (ids || []).map(String);
+    if (!wanted.length) return [];
+    if (mode === 'firebase') {
+      try {
+        var out = [];
+        for (var i = 0; i < wanted.length; i++) {
+          var doc = await fbDb.collection('orderStatus').doc(wanted[i]).get();
+          if (doc.exists) out.push(normalizeMyOrder(docToObj(doc)));
+        }
+        return sortNewest(out);
+      } catch (e) { throw fbError(e, 'আপনার অর্ডার লোড করা যায়নি। আবার চেষ্টা করুন।'); }
+    }
+    var db = loadDemo();
+    var mine = db.orders.filter(function (o) { return wanted.indexOf(String(o.id)) !== -1; });
+    return sortNewest(clone(mine).map(normalizeMyOrder));
   };
 
   DB.listOrders = async function () {
