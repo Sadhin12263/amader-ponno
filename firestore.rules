@@ -1,0 +1,177 @@
+rules_version = '2';
+
+// ============================================================
+// আমাদের পণ্য — Firestore নিরাপত্তা নিয়ম (Security Rules) — কঠোর সংস্করণ
+// ============================================================
+// Firebase Console → Firestore Database → Rules-এ বসিয়ে Publish করুন।
+//
+// মূল নীতি (আগে API key ফাঁস হয়ে হ্যাক হওয়ার ঘটনা থেকে শিক্ষা):
+// - ডিফল্ট: সবকিছু বন্ধ (শেষে default-deny আছে)।
+// - ক্রেতা শুধু দোকান দেখতে, অর্ডার দিতে, রিভিউ/প্রশ্ন পাঠাতে পারবে।
+// - ডেটা বদলানো, অর্ডার পড়া, গোপন সেটিংস — শুধু লগইন করা অ্যাডমিন।
+// - পেমেন্ট/WhatsApp নম্বরের মতো দেখানোর তথ্য settings/public-এ থাকে
+//   (ক্রেতাকে দেখাতেই হয়), গোপন তথ্য settings/private-এ — শুধু অ্যাডমিন।
+// - এই ফাইলে কোনো পাসওয়ার্ড/টোকেন নেই; অ্যাডমিন যাচাই হয় Firebase
+//   Auth-এর লগইন ইমেইল দিয়ে।
+// ============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // অ্যাডমিন যাচাই: লগইন করা ব্যবহারকারীর ইমেইল অ্যাডমিন ইমেইল হতে হবে।
+    // ইমেইল বদলালে assets/firebase-config.js-এর ADMIN_EMAIL-ও বদলাতে হবে।
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'admin@amaderponno.shop';
+    }
+
+    function isStr(v) { return v is string; }
+    function isNum(v) { return v is number; }
+
+    // ---------- পণ্য (products) ----------
+    // সবাই পড়তে পারবে (দোকানের তালিকা)। পণ্য যোগ/মোছা ও দাম-নামের
+    // মতো বদল শুধু অ্যাডমিন। একটাই সংকীর্ণ ব্যতিক্রম: অর্ডারের সময়
+    // সাইট স্টক কমায় — তাই শুধু stock ও soldCount বদলালে, স্টক
+    // শুধু কমলে (বাড়লে নয়) এবং ০-এর নিচে না গেলে আপডেট চলবে।
+    // এতে কেউ দাম/নাম/ছবি বদলাতে পারবে না।
+    match /products/{productId} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin()
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock', 'soldCount'])
+          && isNum(request.resource.data.stock)
+          && request.resource.data.stock >= 0
+          && request.resource.data.stock < resource.data.stock
+          && request.resource.data.soldCount > resource.data.soldCount);
+    }
+
+    // ---------- ক্যাটাগরি (categories) ----------
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ---------- সেটিংস: দেখানোর তথ্য (settings/public) ----------
+    // WhatsApp/পেমেন্ট নম্বর, ডেলিভারি চার্জ — ক্রেতাকে দেখাতে হয়
+    // বলে সবাই পড়তে পারবে, কিন্তু বদলাতে পারবে শুধু অ্যাডমিন।
+    // আসল নম্বর থাকে Firestore-এ; GitHub কোডে শুধু প্লেসহোল্ডার।
+    match /settings/public {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ---------- সেটিংস: গোপন তথ্য (settings/private) ----------
+    // গোপন নোট, সাপ্লায়ারের যোগাযোগ, ভবিষ্যতের টোকেন — পড়া/লেখা
+    // শুধু লগইন করা অ্যাডমিন। ক্রেতা এই ডকুমেন্ট দেখতেই পারবে না।
+    match /settings/private {
+      allow read, write: if isAdmin();
+    }
+
+    // ---------- কুপন (coupons) ----------
+    // পাবলিক পড়া শুধু চালু (active) কুপনে — বন্ধ কুপন ক্রেতা
+    // দেখতে পাবে না। অ্যাডমিন সব দেখতে/বদলাতে পারবে।
+    match /coupons/{code} {
+      allow read: if resource.data.active == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // ---------- রিভিউ (reviews) ----------
+    // পাবলিক পড়া শুধু অনুমোদিত (approved) রিভিউ। নতুন রিভিউ
+    // অবশ্যই approved=false নিয়ে আসতে হবে (অ্যাডমিন অনুমোদন
+    // দিলে তবেই দেখাবে) এবং rating ১–৫-এর মধ্যে হতে হবে।
+    match /reviews/{reviewId} {
+      allow read: if resource.data.approved == true || isAdmin();
+      allow create: if request.resource.data.keys().hasAll(['productId', 'name', 'rating', 'text', 'approved'])
+        && request.resource.data.approved == false
+        && isStr(request.resource.data.productId)
+        && isStr(request.resource.data.name)
+        && isStr(request.resource.data.text)
+        && isNum(request.resource.data.rating)
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5;
+      allow update, delete: if isAdmin();
+    }
+
+    // ---------- প্রশ্ন-উত্তর (qna) ----------
+    // সবাই পড়তে ও প্রশ্ন করতে পারবে (productId ও q থাকতে হবে),
+    // উত্তর দেওয়া বা মোছা শুধু অ্যাডমিন।
+    match /qna/{qnaId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasAll(['productId', 'q'])
+        && isStr(request.resource.data.productId)
+        && isStr(request.resource.data.q);
+      allow update, delete: if isAdmin();
+    }
+
+    // ---------- অর্ডার (orders) ----------
+    // অর্ডার তৈরি সবার জন্য খোলা, তবে আকার যাচাই হয়: customer,
+    // items, total থাকতে হবে, total সংখ্যা, items তালিকা, আর
+    // customer.phone ১১ সংখ্যার স্ট্রিং হতে হবে। অর্ডারের ব্যক্তিগত
+    // তথ্য (নাম, ফোন, ঠিকানা) পড়া/বদল/মোছা শুধু অ্যাডমিন।
+    match /orders/{orderId} {
+      allow create: if request.resource.data.keys().hasAll(['customer', 'items', 'total'])
+        && isNum(request.resource.data.total)
+        && request.resource.data.items is list
+        && request.resource.data.customer is map
+        && isStr(request.resource.data.customer.phone)
+        && request.resource.data.customer.phone.size() == 11;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // ---------- অর্ডার স্ট্যাটাস (orderStatus) ----------
+    // ট্র্যাকিং: নির্দিষ্ট অর্ডার আইডি জানলে একটি ডকুমেন্ট পড়া
+    // যাবে (get), পুরো তালিকা (list) নয় — অন্যের অর্ডার খোঁজা
+    // যাবে না। সাইট শুধু ফোন নম্বরের হ্যাশ মিললেই স্ট্যাটাস দেখায়।
+    match /orderStatus/{orderId} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if request.resource.data.keys().hasAll(['id', 'phoneHash', 'status'])
+        && isStr(request.resource.data.phoneHash);
+      allow update, delete: if isAdmin();
+    }
+
+    // ---------- লিড / কলব্যাক অনুরোধ (leads) ----------
+    // ক্রেতা অনুরোধ পাঠাতে পারবে (phone থাকতে হবে), পড়া/বদল
+    // শুধু অ্যাডমিন।
+    match /leads/{leadId} {
+      allow create: if request.resource.data.keys().hasAll(['phone'])
+        && isStr(request.resource.data.phone);
+      allow read, update, delete: if isAdmin();
+    }
+
+    // ---------- ভিজিট পরিসংখ্যান (stats) ----------
+    // কাউন্টার শুধু এক এক করে বাড়তে পারবে — কেউ ইচ্ছেমতো সংখ্যা
+    // বসাতে বা মুছতে পারবে না। পড়া শুধু অ্যাডমিন (ড্যাশবোর্ড)।
+    match /stats/{docId} {
+      allow read: if isAdmin();
+      allow create: if isNum(request.resource.data.count)
+        && request.resource.data.count == 1;
+      allow update: if isNum(request.resource.data.count)
+        && request.resource.data.count == resource.data.count + 1;
+      allow delete: if isAdmin();
+    }
+
+    // ---------- সার্চ লগ (searches) ----------
+    // সাইট সার্চের শব্দ লিখতে পারবে (term থাকতে হবে), দেখতে
+    // পারবে শুধু অ্যাডমিন।
+    match /searches/{searchId} {
+      allow create: if request.resource.data.keys().hasAll(['term'])
+        && isStr(request.resource.data.term);
+      allow read, update, delete: if isAdmin();
+    }
+
+    // ---------- ব্লকলিস্ট (blocklist) ----------
+    // ব্লক করা ফোন নম্বরের তালিকা গোপন — শুধু অ্যাডমিন।
+    match /blocklist/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    // ---------- ডিফল্ট: বাকি সব বন্ধ ----------
+    // ওপরে নাম করে অনুমতি না দেওয়া যেকোনো কালেকশন/ডকুমেন্টে
+    // পড়া-লেখা দুটোই বন্ধ। নতুন কালেকশন যোগ করলে এখানে নয়,
+    // ওপরে আলাদা করে নিয়ম লিখতে হবে।
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
