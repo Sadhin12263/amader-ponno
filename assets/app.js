@@ -411,8 +411,8 @@
     var recentList = recent.map(productById).filter(Boolean).slice(0, 8);
     app.innerHTML =
       storyRowHTML() +
-      '<div class="hero-wrap"><section class="hero"><div class="hero-imgwrap"><img class="hero-img" src="https://images.unsplash.com/photo-1521783988139-89397d761dce?w=1200&q=80&auto=format&fit=crop" alt=""></div>' +
-      '<div class="hero-blob"></div><div class="hero-body"><h1 class="hero-title">' + esc(settings.heroTitle || 'ঘরে আনুন আলোর জাদু!').replace('আলোর', '<br>আলোর') + '</h1><p class="hero-sub">' + esc(settings.heroSub || '') + '</p></div>' +
+      '<div class="hero-wrap"><section class="hero"><div class="hero-imgwrap"><img class="hero-img" src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=1200&q=80&auto=format&fit=crop" alt=""></div>' +
+      '<svg class="hero-blob" viewBox="0 0 440 500" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="heroBlobGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A3E635"/><stop offset=".35" stop-color="#93D93B"/><stop offset=".58" stop-color="#7E6BD8"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><path d="M81 480 C22 442 4 366 13 284 C21 212 51 150 103 110 C143 80 187 64 227 75 C257 84 271 104 297 113 C332 124 374 140 396 178 C416 214 407 254 374 280 C352 302 340 322 338 356 C330 406 288 452 224 472 C167 486 117 494 81 480 Z" fill="url(#heroBlobGrad)"/></svg><div class="hero-body"><h1 class="hero-title">' + esc(settings.heroTitle || 'ঘরে আনুন আলোর জাদু!').replace('আলোর', '<br>আলোর') + '</h1><p class="hero-sub">' + esc(settings.heroSub || '') + '</p></div>' +
       '<a class="hero-cta" href="#/shop?cat=lights">এখনই কিনুন →</a></section><div class="mascot">' + mascotSVG() + '</div></div>' +
       bentoHTML() +
       '<div class="trust-strip">' +
