@@ -26,7 +26,7 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-html,body{overflow-x:hidden;max-width:100%}
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 body{
   margin:0;background:var(--bg);color:var(--ink);
   font-family:var(--font);font-size:16px;line-height:1.55;
@@ -661,3 +661,25 @@ p{margin:0}
 .ot-bar{flex:1;height:3px;background:#E5E3DA;margin-top:12px;border-radius:3px;min-width:8px}
 .ot-step.done + .ot-bar{background:var(--lime)}
 .order-cancel-note{margin-top:12px;background:#FEF2F2;color:#B91C1C;border-radius:12px;padding:10px 12px;font-weight:600}
+
+/* ===== রাউন্ড ৩: হিরো ব্লব — মকআপের ঢেউখেলানো আকৃতি (SVG) ===== */
+/* ব্লব এখন SVG পাথ: ওপরে-বামে ঢেউ, মাঝখানে খাঁজ, ডানে গোল লোব।
+   ব্যানারের বাম ও ওপর দিকে বাইরে বেরিয়ে থাকে; পেজে আড়াআড়ি স্ক্রল আসে না
+   (html,body-তে overflow-x:clip)। */
+.hero-blob{left:-7%;top:-23%;width:70%;height:124%;transform:none;background:none;border-radius:0;opacity:1;pointer-events:none;z-index:1}
+.hero-img{object-position:68% 50%}
+.hero-body{max-width:58%}
+@media (min-width:760px){
+  .hero-blob{left:-3%;top:-16%;width:56%;height:132%}
+  .hero-body{max-width:52%}
+}
+@media (max-width:380px){
+  .hero-title{font-size:24px}
+  .hero-body{max-width:62%;padding:20px 16px}
+}
+/* বেন্টো টাইলের ছবি: বিষয় যেন কাটা না পড়ে — টাইল অনুযায়ী ফোকাস */
+.bento-big img{object-position:58% 45%}
+.bento-fashion .tile-media img{object-position:50% 50%}
+.bento-lights .tile-media img{object-position:50% 40%}
+.bento-gadgets .tile-media img{object-position:50% 52%}
+.bento-kitchen .tile-media img{object-position:50% 62%}
