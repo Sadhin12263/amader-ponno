@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>আমাদের পণ্য — ঘরের সাজ ও দৈনন্দিন পণ্য</title>
+<meta name="description" content="আমাদের পণ্য — ঘরের সাজ, পোশাক, গ্যাজেট ও দৈনন্দিন দরকারি পণ্য। ক্যাশ অন ডেলিভারি, সারা বাংলাদেশে হোম ডেলিভারি।">
+<!-- ফন্ট: Hind Siliguri (বাংলা) — গুগল ফন্ট থেকে -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<!-- ===== উপরের হেডার ===== -->
+<header class="site-header">
+  <a class="logo" href="#/">আমাদের পণ্য</a>
+  <div class="header-pills">
+    <!-- WhatsApp অর্ডার বাটন (JS লিংক বসাবে) -->
+    <a class="btn-whatsapp" id="waOrderBtn" href="#" target="_blank" rel="noopener" aria-label="WhatsApp অর্ডার">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.25 0 4.54-3.7 8.23-8.24 8.23zm4.52-6.17c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
+      <span>WhatsApp অর্ডার</span>
+    </a>
+    <!-- Messenger বাটন (JS লিংক বসাবে) -->
+    <a class="btn-messenger" id="msOrderBtn" href="#" target="_blank" rel="noopener" aria-label="Messenger">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17V22l3.22-1.77c1.1.3 2.26.47 3.64.47 5.64 0 10-4.13 10-9.7S17.64 2 12 2zm6.02 7.46l-2.9 4.6c-.48.76-1.5 1-2.3.55l-2.3-1.22a.6.6 0 0 0-.56 0l-3.1 2.35c-.41.31-.93-.18-.67-.63l2.9-4.6c.48-.76 1.5-1 2.3-.55l2.3 1.22c.18.09.39.09.56 0l3.1-2.35c.41-.31.93.18.67.63z"/></svg>
+      <span>Messenger</span>
+    </a>
+  </div>
+</header>
+
+<!-- ===== সার্চ বার ===== -->
+<div class="search-wrap">
+  <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+  <input id="searchInput" type="text" placeholder="পণ্য খুঁজুন যেমন: ল্যাম্প, পোশাক, গ্যাজেট..." autocomplete="off" aria-label="পণ্য খুঁজুন">
+  <div id="searchSuggest" class="search-suggest" hidden></div>
+</div>
+
+<!-- ===== মূল কনটেন্ট: JS এখানে সব ভিউ বানায় ===== -->
+<main id="app"></main>
+
+<!-- ===== কার্ট পপআপ: পেছনে পেজ দেখা যাবে, ডানদিক থেকে স্লাইড হয়ে আসবে ===== -->
+<div id="cartOverlay" class="cart-overlay" hidden></div>
+<aside id="cartDrawer" class="cart-drawer" aria-label="কার্ট">
+  <header class="cart-head">
+    <h3 id="cartTitle">কার্ট (০)</h3>
+    <button id="cartClose" class="cart-close" type="button" aria-label="বন্ধ করুন">✕</button>
+  </header>
+
+  <!-- কার্টের ছবি: হাত বক্সে পণ্য রাখছে, ড্যাশ পথ ধরে কার্টে যাচ্ছে -->
+  <div class="cart-illus" aria-hidden="true">
+    <svg viewBox="0 0 320 120" width="100%" height="110" role="img" aria-label="কার্টের ছবি">
+      <!-- ড্যাশ করা ঝিলিক পথ -->
+      <path d="M70 30 C 130 5, 200 5, 255 38" fill="none" stroke="#84CC16" stroke-width="2.5" stroke-dasharray="6 7" stroke-linecap="round"/>
+      <circle cx="120" cy="14" r="3" fill="#FACC15"/><circle cx="180" cy="12" r="2.5" fill="#7C3AED"/><circle cx="215" cy="22" r="2" fill="#EF4444"/>
+      <!-- 2D হাত -->
+      <g>
+        <path d="M18 78 C28 58 44 50 58 56 L66 66 L52 84 L30 90 Z" fill="#FCD9B8" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M52 58 L60 46 L68 52 L62 64" fill="#FCD9B8" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+        <rect x="12" y="82" width="20" height="16" rx="4" fill="#7C3AED" stroke="#111" stroke-width="2.5"/>
+      </g>
+      <!-- ঝকঝকে পণ্য -->
+      <g>
+        <circle cx="78" cy="52" r="13" fill="#FACC15" stroke="#111" stroke-width="2.5"/>
+        <path d="M78 44 l2.5 5 5.5.8 -4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z" fill="#fff"/>
+      </g>
+      <!-- রঙিন বক্স -->
+      <g>
+        <path d="M92 62 L132 62 L126 98 L98 98 Z" fill="#84CC16" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M92 62 L82 50 L112 50 L104 62 Z" fill="#A3E635" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M132 62 L142 50 L112 50 L120 62 Z" fill="#65A30D" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+        <rect x="106" y="74" width="12" height="10" rx="2" fill="#fff" stroke="#111" stroke-width="2"/>
+      </g>
+      <!-- কার্ট আইকন -->
+      <g transform="translate(238,48)">
+        <path d="M4 6 h8 l6 34 h34 l6-24 H18" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="22" cy="52" r="5" fill="#111"/><circle cx="48" cy="52" r="5" fill="#111"/>
+        <circle cx="36" cy="20" r="9" fill="#EF4444" stroke="#111" stroke-width="2.5"/>
+        <text x="36" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">!</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ফ্রি ডেলিভারি বার -->
+  <div class="freebar-wrap">
+    <div id="freeBarText" class="freebar-text"></div>
+    <div class="freebar"><div id="freeBarFill" class="freebar-fill"></div></div>
+  </div>
+
+  <div id="cartItems" class="cart-items"></div>
+
+  <!-- কুপন -->
+  <div class="coupon-row">
+    <input id="couponInput" type="text" placeholder="কুপন কোড (যেমন: FIRST100)" autocomplete="off" aria-label="কুপন কোড">
+    <button id="couponBtn" type="button">প্রয়োগ</button>
+  </div>
+
+  <div id="cartTotals" class="cart-totals"></div>
+
+  <button id="checkoutBtn" class="btn-lime-big" type="button">চেকআউট করুন</button>
+  <a id="continueShopping" class="continue-link" href="#/shop">আরও কেনাকাটা করুন</a>
+</aside>
+
+<!-- ===== কার্টে যোগ করার হাত-অ্যানিমেশন (JS .play ক্লাস দিলে চলবে) ===== -->
+<div id="handAnim" class="hand-anim" hidden aria-hidden="true">
+  <svg viewBox="0 0 320 180" width="300" height="170">
+    <path class="ha-path" d="M95 60 C 160 25, 230 35, 265 80" fill="none" stroke="#84CC16" stroke-width="3" stroke-dasharray="7 8" stroke-linecap="round"/>
+    <g class="ha-item">
+      <circle cx="92" cy="58" r="15" fill="#FACC15" stroke="#111" stroke-width="2.5"/>
+      <path d="M92 49 l3 6 6.5 1 -4.7 4.6 1.1 6.5-5.9-3.1-5.9 3.1 1.1-6.5-4.7-4.6 6.5-1z" fill="#fff"/>
+    </g>
+    <g class="ha-box">
+      <path d="M78 82 L118 82 L112 118 L84 118 Z" fill="#84CC16" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M78 82 L68 70 L98 70 L90 82 Z" fill="#A3E635" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M118 82 L128 70 L98 70 L106 82 Z" fill="#65A30D" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+    </g>
+    <g class="ha-hand">
+      <path d="M20 105 C32 82 52 74 68 80 L76 92 L60 112 L34 118 Z" fill="#FCD9B8" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M62 82 L72 68 L80 76 L72 90" fill="#FCD9B8" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+      <rect x="12" y="110" width="24" height="18" rx="4" fill="#7C3AED" stroke="#111" stroke-width="2.5"/>
+    </g>
+    <g class="ha-bag">
+      <path d="M240 88 h56 l-6 62 h-44 Z" fill="#111" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M254 88 a14 14 0 0 1 28 0" fill="none" stroke="#111" stroke-width="3.5"/>
+      <circle cx="268" cy="118" r="12" fill="#84CC16"/>
+      <path d="M262 118 l4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </svg>
+  <p class="ha-text">কার্টে যোগ হয়েছে!</p>
+</div>
+
+<!-- ===== টোস্ট (ছোট বার্তা) ও মডাল ===== -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="modalRoot"></div>
+
+<!-- ===== নিচের ন্যাভিগেশন ===== -->
+<nav class="bottom-nav" aria-label="প্রধান ন্যাভিগেশন">
+  <a class="bn-item active" data-route="home" href="#/">
+    <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 9v11h14V9"/></svg>
+    <span>Home</span>
+  </a>
+  <a class="bn-item" data-route="shop" href="#/shop">
+    <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l1-3h14l1 3"/><path d="M4 7a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 4-1"/><path d="M5 10v10h14V10"/></svg>
+    <span>Shop</span>
+  </a>
+  <a class="bn-item" data-route="cart" href="#" id="bnCart">
+    <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.5 12h11L21 8H7"/><circle cx="10" cy="20" r="1.6" fill="currentColor" stroke="none"/><circle cx="18" cy="20" r="1.6" fill="currentColor" stroke="none"/></svg>
+    <span>Cart</span>
+    <span id="bnCartBadge" class="bn-badge" hidden>০</span>
+  </a>
+  <a class="bn-item" data-route="track" href="#/track">
+    <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="19" r="2"/></svg>
+    <span>Track</span>
+  </a>
+  <a class="bn-item" data-route="whatsapp" href="#" id="bnWhatsapp" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm4.52 12.96c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+</nav>
+
+<!-- ===== স্ক্রিপ্ট: ক্রম বদলাবেন না — seed → firebase config → data → app ===== -->
+<script src="assets/seed-data.js"></script>
+<script src="assets/firebase-config.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
