@@ -24,6 +24,8 @@ const ph = (label, initial, bg1, bg2) => {
 
 
 window.SEED = {
+  // সিড বদলালে এই সংখ্যা বাড়ান — পুরোনো ব্রাউজারেও নতুন পণ্য/ছবি হালনাগাদ হবে
+  seedVersion: 2,
   // ---------- দোকানের সেটিংস ----------
   settings: {
     whatsapp: '8801XXXXXXXXX', // আসল WhatsApp নম্বর বসান (দেশের কোডসহ)
