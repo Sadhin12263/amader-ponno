@@ -1003,6 +1003,46 @@ body.animating .gate{pointer-events:auto!important;opacity:1}
 .photo-frame{border-color:#f2b8c6;box-shadow:0 0 0 5px rgba(248,221,233,.8),
   0 20px 42px rgba(201,79,120,.38)}
 
+/* ============================================================
+   v11 — cute SVG characters, card inside envelope, fixes
+   ============================================================ */
+.plane svg{width:clamp(190px,52vw,320px);height:auto;display:block}
+.parachute svg{width:clamp(130px,36vw,200px);height:auto;display:block}
+.train svg{width:clamp(340px,92vw,560px);height:auto;display:block}
+.train{font-size:1rem}
+.train .smoke{left:auto;right:9%;top:-30%;font-size:2rem}
+.tiger svg,.deer svg{width:clamp(170px,46vw,260px);height:auto;display:block}
+.curtain{z-index:95}
+.curtain-bunny{width:clamp(130px,36vw,190px)}
+.curtain-bunny svg{width:100%;height:auto;display:block}
+.bunny-face{position:absolute;right:-34px;top:38%;font-size:2.2rem}
+.envelope{z-index:95;background:linear-gradient(160deg,#fdf3e3,#f8dde9 75%)}
+.env-body{position:absolute;left:50%;top:50%;width:min(88vw,520px);height:min(56vh,380px);
+  transform:translate(-50%,-50%);background:#f3c6da;border:4px solid #e2709c;
+  border-radius:22px;box-shadow:0 30px 60px rgba(140,60,100,.35)}
+.env-card{position:absolute;left:50%;top:50%;width:min(80vw,460px);height:min(50vh,340px);
+  transform:translate(-50%,-46%);background:linear-gradient(#fff9f8,#d9e9d6);
+  border-radius:26px;box-shadow:0 18px 40px rgba(90,50,90,.3);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:24px;transition:transform 1.05s cubic-bezier(.25,.85,.3,1.12),opacity .5s .8s}
+.env-card b{font-family:'Dancing Script','Hind Siliguri',cursive;font-size:clamp(1.7rem,6vw,2.5rem);color:#25243d}
+.env-card i{display:block;width:72%;height:11px;border-radius:6px;background:rgba(201,79,120,.28)}
+.env-card i:nth-of-type(2){width:58%}.env-card i:nth-of-type(3){width:66%}
+.env-card em{font-size:2.4rem;font-style:normal}
+.env-front{position:absolute;left:50%;top:50%;width:min(88vw,520px);height:min(56vh,380px);
+  transform:translate(-50%,-50%);pointer-events:none;
+  background:linear-gradient(160deg,transparent 49.4%,#eaa9c6 50%),
+             linear-gradient(-160deg,transparent 49.4%,#f0bcd2 50%);
+  border-radius:22px}
+.env-flap{left:50%;right:auto;top:50%;width:min(88vw,520px);height:min(30vh,210px);
+  transform:translate(-50%,-100%);transform-origin:50% 0;z-index:2;
+  transition:transform .85s cubic-bezier(.3,.7,.3,1)}
+.envelope.open .env-flap{transform:translate(-50%,-100%) rotateX(180deg)}
+.env-seal{top:50%;z-index:3}
+.envelope.open .env-card{transform:translate(-50%,-88%) scale(1.04);opacity:0}
+.envelope.open .env-front{opacity:0;transition:opacity .4s .35s}
+.envelope{transition:opacity .45s 1s}
+
 </style>
 </head>
 <body>
@@ -1759,13 +1799,81 @@ pages.forEach((p, i) => {
    Narration waits until the gate opens.
    ============================================================ */
 let gatePromise = null, gatePage = -1;
+
+/* Cute animated SVG characters (not emoji) */
+const CHAR = {
+  plane: `<svg viewBox="0 0 220 110"><ellipse cx="105" cy="62" rx="88" ry="30" fill="#fff" stroke="#c94f78" stroke-width="5"/>
+    <path d="M30 55 L6 22 L34 26 L52 50Z" fill="#f8dde9" stroke="#c94f78" stroke-width="4"/>
+    <path d="M92 78 L66 104 L112 100 L128 76Z" fill="#ee8fb6" stroke="#c94f78" stroke-width="4"/>
+    <circle cx="168" cy="52" r="17" fill="#bfe3f5" stroke="#c94f78" stroke-width="4"/>
+    <circle cx="122" cy="56" r="9" fill="#bfe3f5"/><circle cx="96" cy="58" r="9" fill="#bfe3f5"/>
+    <circle cx="172" cy="50" r="3.4" fill="#25243d"/><path d="M164 62 Q172 68 180 61" stroke="#25243d" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="158" cy="60" r="5" fill="#f7b8d0"/><path d="M40 84 Q105 98 178 78" stroke="#ee8fb6" stroke-width="6" fill="none" stroke-linecap="round"/></svg>`,
+  dummy: `<svg viewBox="0 0 160 190"><path d="M8 62 Q80 -26 152 62 Q116 44 80 62 Q44 44 8 62Z" fill="#ee8fb6" stroke="#c94f78" stroke-width="5"/>
+    <path d="M18 60 L66 108 M80 58 L80 108 M142 60 L94 108" stroke="#8a6d8f" stroke-width="3.4"/>
+    <circle cx="80" cy="122" r="21" fill="#ffe3c9" stroke="#c98a5e" stroke-width="3.4"/>
+    <circle cx="73" cy="120" r="3" fill="#25243d"/><circle cx="87" cy="120" r="3" fill="#25243d"/>
+    <path d="M73 130 Q80 136 87 130" stroke="#25243d" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="64" cy="128" r="5" fill="#f7b8d0"/><circle cx="96" cy="128" r="5" fill="#f7b8d0"/>
+    <path d="M64 142 Q80 136 96 142 L100 172 Q80 180 60 172Z" fill="#7fc8bc" stroke="#3f8f80" stroke-width="3.4"/>
+    <path d="M62 148 L40 132 M98 148 L120 132" stroke="#3f8f80" stroke-width="8" stroke-linecap="round"/></svg>`,
+  tiger: `<svg viewBox="0 0 200 130"><path d="M22 70 Q-6 46 12 24" stroke="#e8873a" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <ellipse cx="92" cy="78" rx="66" ry="36" fill="#f59b4a"/>
+    <path d="M58 50 l7 20 M84 44 l6 22 M110 46 l5 20" stroke="#8a4b1d" stroke-width="6" stroke-linecap="round"/>
+    <path d="M52 106 l-6 20 M82 110 l-2 20 M118 110 l4 20 M142 102 l10 18" stroke="#e8873a" stroke-width="13" stroke-linecap="round"/>
+    <circle cx="158" cy="56" r="34" fill="#f59b4a"/>
+    <circle cx="134" cy="30" r="11" fill="#f59b4a"/><circle cx="180" cy="30" r="11" fill="#f59b4a"/>
+    <circle cx="134" cy="30" r="5.5" fill="#f8dde9"/><circle cx="180" cy="30" r="5.5" fill="#f8dde9"/>
+    <path d="M146 26 l4 13 M160 24 l2 13 M174 27 l-3 12" stroke="#8a4b1d" stroke-width="4.4" stroke-linecap="round"/>
+    <ellipse cx="162" cy="70" rx="17" ry="13" fill="#fff3e2"/>
+    <circle cx="148" cy="54" r="4" fill="#25243d"/><circle cx="172" cy="54" r="4" fill="#25243d"/>
+    <path d="M157 66 h8 l-4 6Z" fill="#c94f78"/><path d="M161 72 q0 7 -8 6 M161 72 q1 7 8 6" stroke="#25243d" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <circle cx="138" cy="66" r="6" fill="#f7b8d0"/><circle cx="184" cy="66" r="6" fill="#f7b8d0"/></svg>`,
+  deer: `<svg viewBox="0 0 200 140"><ellipse cx="88" cy="86" rx="62" ry="34" fill="#c98a5e"/>
+    <circle cx="66" cy="76" r="7" fill="#f3ddc4"/><circle cx="96" cy="92" r="6" fill="#f3ddc4"/><circle cx="112" cy="72" r="5" fill="#f3ddc4"/>
+    <path d="M48 112 l-8 24 M78 116 l-2 24 M114 116 l5 24 M138 108 l12 22" stroke="#b5764a" stroke-width="12" stroke-linecap="round"/>
+    <path d="M136 70 Q150 44 162 40 L176 62 Q168 86 146 90Z" fill="#c98a5e"/>
+    <path d="M158 38 q-14 -22 -26 -26 M150 30 q-16 -4 -24 4 M172 36 q4 -24 16 -32 M178 26 q14 -8 22 -4" stroke="#8a5a34" stroke-width="5.4" fill="none" stroke-linecap="round"/>
+    <circle cx="166" cy="58" r="4.2" fill="#25243d"/><ellipse cx="184" cy="70" rx="8" ry="6.4" fill="#8a5a34"/>
+    <circle cx="154" cy="70" r="6" fill="#f7b8d0"/>
+    <path d="M28 78 q-16 -8 -14 -24 q14 2 20 14Z" fill="#f3ddc4"/></svg>`,
+  train: `<svg viewBox="0 0 460 150">
+    <rect x="8" y="58" width="118" height="58" rx="12" fill="#7fc8bc" stroke="#3f8f80" stroke-width="5"/>
+    <rect x="138" y="58" width="118" height="58" rx="12" fill="#f2c94c" stroke="#c9932b" stroke-width="5"/>
+    <rect x="26" y="72" width="34" height="28" rx="6" fill="#eaf7ff"/><rect x="72" y="72" width="34" height="28" rx="6" fill="#eaf7ff"/>
+    <rect x="156" y="72" width="34" height="28" rx="6" fill="#fff6df"/><rect x="202" y="72" width="34" height="28" rx="6" fill="#fff6df"/>
+    <path d="M268 116 L268 66 Q268 52 284 52 L356 52 Q392 52 410 82 L428 104 Q436 116 424 116Z" fill="#e2709c" stroke="#c94f78" stroke-width="5"/>
+    <rect x="282" y="22" width="58" height="44" rx="9" fill="#c94f78"/>
+    <rect x="294" y="32" width="34" height="26" rx="6" fill="#eaf7ff"/>
+    <rect x="386" y="26" width="26" height="34" rx="6" fill="#5a4a7a"/>
+    <circle cx="420" cy="92" r="10" fill="#fff3b0" stroke="#c9932b" stroke-width="4"/>
+    <circle cx="404" cy="70" r="4" fill="#25243d"/><circle cx="392" cy="82" r="6" fill="#f7b8d0"/>
+    <g fill="#25243d"><circle cx="44" cy="126" r="15"/><circle cx="96" cy="126" r="15"/>
+    <circle cx="174" cy="126" r="15"/><circle cx="226" cy="126" r="15"/>
+    <circle cx="300" cy="124" r="19"/><circle cx="362" cy="124" r="19"/><circle cx="414" cy="126" r="14"/></g>
+    <g fill="#fff"><circle cx="44" cy="126" r="5.4"/><circle cx="96" cy="126" r="5.4"/>
+    <circle cx="174" cy="126" r="5.4"/><circle cx="226" cy="126" r="5.4"/>
+    <circle cx="300" cy="124" r="6.4"/><circle cx="362" cy="124" r="6.4"/><circle cx="414" cy="126" r="5"/></g></svg>`,
+  bunny: `<svg viewBox="0 0 140 170"><ellipse cx="48" cy="42" rx="15" ry="40" fill="#fff" stroke="#e8b7c8" stroke-width="4" transform="rotate(-9 48 42)"/>
+    <ellipse cx="94" cy="42" rx="15" ry="40" fill="#fff" stroke="#e8b7c8" stroke-width="4" transform="rotate(9 94 42)"/>
+    <ellipse cx="48" cy="46" rx="7" ry="28" fill="#f8c8da" transform="rotate(-9 48 46)"/>
+    <ellipse cx="94" cy="46" rx="7" ry="28" fill="#f8c8da" transform="rotate(9 94 46)"/>
+    <circle cx="71" cy="104" r="42" fill="#fff" stroke="#e8b7c8" stroke-width="4"/>
+    <circle cx="56" cy="100" r="4.6" fill="#25243d"/><circle cx="86" cy="100" r="4.6" fill="#25243d"/>
+    <path d="M66 112 h10 l-5 7Z" fill="#e2709c"/>
+    <path d="M71 119 q0 8 -9 7 M71 119 q1 8 9 7" stroke="#25243d" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="44" cy="114" r="8" fill="#f7b8d0"/><circle cx="98" cy="114" r="8" fill="#f7b8d0"/>
+    <path d="M34 132 q-20 8 -26 -8 M108 132 q20 8 26 -8" stroke="#e8b7c8" stroke-width="11" fill="none" stroke-linecap="round"/></svg>`,
+};
+
 function narrateAfterGate(i) {
-  if (gatePromise && gatePage === i) {
-    const token = narrToken;
-    gatePromise.then(() => {
-      if (current === i && playing && token === narrToken) startNarration(i);
-    });
-  } else startNarration(i);
+  const begin = () => {
+    if (current !== i || frozen) return;
+    playing = true; pageDone = false; updatePlayBtn();
+    startNarration(i);
+  };
+  if (gatePromise && gatePage === i) gatePromise.then(begin);
+  else begin();
 }
 function setupGate(i) {
   document.querySelectorAll('.gate,.train-scene,.plane-scene,.tiger-scene')
@@ -1794,8 +1902,9 @@ function setupPlane() {
   const scene = document.createElement('div');
   scene.className = 'plane-scene';
   scene.setAttribute('aria-hidden', 'true');
-  scene.innerHTML = '<div class="plane">✈️<span class="plane-smoke">💨💥</span></div>' +
-    '<div class="parachute"><span class="chute">🪂</span><span class="dummy">🧍</span></div>';
+  scene.innerHTML = '<div class="plane">' + CHAR.plane +
+    '<span class="plane-smoke">💨💥</span></div>' +
+    '<div class="parachute">' + CHAR.dummy + '</div>';
   document.body.append(scene);
   gatePromise = new Promise(resolve => setTimeout(() => {
     scene.remove();
@@ -1807,7 +1916,8 @@ function setupTiger() {
   const scene = document.createElement('div');
   scene.className = 'tiger-scene';
   scene.setAttribute('aria-hidden', 'true');
-  scene.innerHTML = '<div class="deer">🦌</div><div class="tiger">🐯</div>' +
+  scene.innerHTML = '<div class="deer">' + CHAR.deer + '</div>' +
+    '<div class="tiger">' + CHAR.tiger + '</div>' +
     '<div class="fight-cloud">💨✨💫</div>';
   document.body.append(scene);
   gatePromise = new Promise(resolve => setTimeout(() => {
@@ -1822,7 +1932,7 @@ function setupTrain() {
   scene.setAttribute('aria-hidden', 'true');
   scene.innerHTML = '<div class="train"><span class="smoke s1">💨</span>' +
     '<span class="smoke s2">💨</span><span class="smoke s3">💨</span>' +
-    '🚂🚃🚃</div><div class="track"></div>';
+    CHAR.train + '</div><div class="track"></div>';
   document.body.append(scene);
   gatePromise = new Promise(resolve => setTimeout(() => {
     scene.remove();
@@ -1831,13 +1941,15 @@ function setupTrain() {
 }
 function setupEnvelope() {
   gatePage = 7;
-  const card = pages[7].querySelector('.card');
   const gate = document.createElement('button');
   gate.className = 'gate envelope';
   gate.setAttribute('aria-label', 'Open the letter');
-  gate.innerHTML = '<span class="env-letter">💌</span><span class="env-flap"></span>' +
+  gate.innerHTML = '<span class="env-body"></span>' +
+    '<span class="env-card"><b>Let\'s Always Be Honest</b>' +
+    '<i></i><i></i><i></i><em>💌</em></span>' +
+    '<span class="env-front"></span><span class="env-flap"></span>' +
     '<span class="env-seal">❤️</span><span class="gate-hint">Tap to open the letter 💌</span>';
-  card.append(gate);
+  document.body.append(gate);
   gatePromise = new Promise(resolve => {
     let opened = false;
     const open = () => {
@@ -1852,23 +1964,24 @@ function setupEnvelope() {
 }
 function setupCurtain() {
   gatePage = 8;
-  const card = pages[8].querySelector('.card');
   const gate = document.createElement('button');
   gate.className = 'gate curtain';
   gate.setAttribute('aria-label', 'Tap the curtain');
   gate.innerHTML = '<span class="curtain-rod"></span><span class="curtain-l"></span>' +
-    '<span class="curtain-r"></span><span class="curtain-bunny">🐰</span>' +
+    '<span class="curtain-r"></span><span class="curtain-bunny">' + CHAR.bunny +
+    '<span class="bunny-face"></span></span>' +
     '<span class="gate-hint">Tap the curtain! 🐰</span>';
-  card.append(gate);
+  document.body.append(gate);
   gatePromise = new Promise(resolve => {
     let taps = 0, done = false;
     const bunny = gate.querySelector('.curtain-bunny');
     const hint = gate.querySelector('.gate-hint');
-    const faces = ['🐰💪', '🐰😤', '🐰😵'];
+    const faces = ['💪', '😤', '😵'];
+    const faceEl = gate.querySelector('.bunny-face');
     const fall = () => {
       if (done) return;
       done = true;
-      bunny.textContent = '🐰💫';
+      faceEl.textContent = '💫';
       gate.classList.add('open');
       setTimeout(() => { gate.remove(); resolve(); }, 1250);
     };
@@ -1877,7 +1990,7 @@ function setupCurtain() {
       taps++;
       if (taps >= 3) { fall(); return; }
       // Bunny holds the curtain with all his strength!
-      bunny.textContent = faces[taps - 1];
+      faceEl.textContent = faces[taps - 1];
       gate.classList.remove('strain');
       void gate.offsetWidth;
       gate.classList.add('strain');
