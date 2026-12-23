@@ -810,6 +810,99 @@ body.frozen .gate *,body.frozen .photo-frame{animation-play-state:paused!importa
 .tape-l{left:-22px;transform:rotate(-38deg)}
 .tape-r{right:-22px;transform:rotate(38deg)}
 
+/* ============================================================
+   v8 — FULL-SCREEN scenes, bigger and slower
+   ============================================================ */
+.gate{position:fixed;inset:0;z-index:80;border-radius:0}
+.gate-hint{bottom:9%;font-size:1.05rem;padding:11px 24px}
+.env-letter{font-size:8rem}
+.env-seal{font-size:3.2rem;top:44%}
+.curtain-bunny{font-size:8rem;top:46%}
+.curtain-rod{top:3%;height:14px}
+.curtain-l,.curtain-r{top:3%}
+
+/* ch.3: card falls from the sky on ropes, swings hard */
+.p2.active .card{animation:dropSwingBig 1.5s cubic-bezier(.25,.8,.3,1.12) both}
+@keyframes dropSwingBig{
+  0%{transform:translateY(-120vh) rotate(-14deg);opacity:0}
+  45%{transform:translateY(26px) rotate(7deg);opacity:1}
+  62%{transform:translateY(-16px) rotate(-5deg)}
+  78%{transform:translateY(9px) rotate(2.6deg)}
+  90%{transform:translateY(-4px) rotate(-1.2deg)}
+  100%{transform:translateY(0) rotate(-1deg);opacity:1}}
+
+/* ch.4: words morph slowly, one line at a time */
+.p3.active h1.t,.p3.active p.t{animation:textMorphBig 2.4s ease both}
+.p3.active p.t:nth-of-type(2){animation-delay:.7s}
+.p3.active p.t:nth-of-type(3){animation-delay:1.4s}
+@keyframes textMorphBig{
+  0%{opacity:0;filter:blur(22px);letter-spacing:.5em;transform:scale(1.3) translateY(18px)}
+  45%{opacity:.6;filter:blur(9px);letter-spacing:.18em;transform:scale(1.1)}
+  75%{opacity:.92;filter:blur(3px);letter-spacing:.04em}
+  100%{opacity:1;filter:blur(0);letter-spacing:normal;transform:scale(1)}}
+
+/* ch.5 comic: POW burst with rays behind the card */
+.p4.active .card{animation:comicPowBig 1.05s cubic-bezier(.2,.9,.3,1.35) both}
+@keyframes comicPowBig{
+  0%{transform:scale(.1) rotate(-16deg);opacity:0}
+  55%{transform:scale(1.13) rotate(3deg);opacity:1}
+  75%{transform:scale(.96) rotate(-1.5deg)}
+  100%{transform:scale(1) rotate(0)}}
+.p4 .card::before{content:"💥";position:absolute;right:-6px;top:-30px;font-size:4.2rem;z-index:3;opacity:0}
+.p4.active .card::before{animation:powPop .7s .35s cubic-bezier(.2,.9,.3,1.6) both}
+@keyframes powPop{0%{opacity:0;transform:scale(0) rotate(-50deg)}
+  70%{opacity:1;transform:scale(1.35) rotate(12deg)}
+  100%{opacity:1;transform:scale(1) rotate(6deg)}}
+
+/* ch.6: the TRAIN comes and drops the ticket card */
+.train-scene{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+.train{position:absolute;bottom:16%;left:0;font-size:clamp(4.5rem,15vw,8rem);
+  white-space:nowrap;filter:drop-shadow(0 16px 18px rgba(30,20,50,.4));
+  animation:trainCross 3.3s cubic-bezier(.35,.05,.55,1) both}
+@keyframes trainCross{
+  0%{transform:translateX(-115%) translateY(0)}
+  12%{transform:translateX(-60%) translateY(-7px)}
+  24%{transform:translateX(-28%) translateY(0)}
+  36%{transform:translateX(2%) translateY(-7px)}
+  48%{transform:translateX(30%) translateY(0)}
+  60%{transform:translateX(56%) translateY(-7px)}
+  100%{transform:translateX(130vw) translateY(0)}}
+.train .smoke{position:absolute;left:6%;top:-42%;font-size:.42em;opacity:0}
+.train .s1{animation:smokePuff 1.1s .1s ease-out infinite}
+.train .s2{animation:smokePuff 1.1s .45s ease-out infinite}
+.train .s3{animation:smokePuff 1.1s .8s ease-out infinite}
+@keyframes smokePuff{
+  0%{opacity:0;transform:translate(0,10px) scale(.5)}
+  35%{opacity:.95}
+  100%{opacity:0;transform:translate(-46px,-64px) scale(1.5)}}
+.track{position:absolute;left:0;right:0;bottom:15.2%;height:8px;
+  background:repeating-linear-gradient(90deg,#7a5a3a 0 34px,transparent 34px 58px);
+  border-top:4px solid #555;border-bottom:4px solid #555;opacity:.85}
+.p5.active .card{animation:cardDropped 1.15s 1.55s cubic-bezier(.25,.85,.3,1.2) both}
+@keyframes cardDropped{
+  0%{opacity:0;transform:translateY(-58vh) rotate(-11deg) scale(.86)}
+  55%{opacity:1;transform:translateY(20px) rotate(3.5deg) scale(1.02)}
+  74%{transform:translateY(-11px) rotate(-2deg)}
+  88%{transform:translateY(5px) rotate(1deg)}
+  100%{opacity:1;transform:translateY(0) rotate(0)}}
+.p5.active .card::after{animation-delay:2.9s}
+
+/* ch.7 garden: sprouts big, butterfly stays */
+.p6.active .card{animation:sproutBig 1.35s cubic-bezier(.25,.85,.3,1.18) both;transform-origin:50% 100%}
+@keyframes sproutBig{
+  0%{transform:scale(.05) translateY(46vh) rotate(-7deg);opacity:0}
+  55%{transform:scale(1.07) translateY(-10px) rotate(2deg);opacity:1}
+  78%{transform:scale(.97) translateY(4px) rotate(-1deg)}
+  100%{transform:scale(1) translateY(0)}}
+
+/* ch.10: petal drift bigger + frame swings in */
+.p9.active .card{animation:petalBig 1.5s cubic-bezier(.25,.8,.3,1.05) both}
+@keyframes petalBig{
+  0%{opacity:0;transform:translate(46vw,-52vh) rotate(26deg) scale(.8);filter:blur(7px)}
+  45%{opacity:1;filter:blur(2px)}
+  70%{transform:translate(-14px,10px) rotate(-3deg) scale(1.01)}
+  100%{opacity:1;transform:translate(0,0) rotate(0);filter:blur(0)}}
+
 </style>
 </head>
 <body>
@@ -1572,10 +1665,31 @@ function narrateAfterGate(i) {
   } else startNarration(i);
 }
 function setupGate(i) {
-  document.querySelectorAll('.gate').forEach(g => g.remove());
+  document.querySelectorAll('.gate,.train-scene').forEach(g => g.remove());
   gatePromise = null; gatePage = -1;
   if (i === 7) setupEnvelope();
   if (i === 8) setupCurtain();
+  if (i === 5) setupTrain();
+  // Let the big entrance play before the voice starts
+  const entranceDelay = { 2: 1000, 3: 1300, 4: 750, 6: 1000, 9: 1100 }[i];
+  if (entranceDelay) {
+    gatePage = i;
+    gatePromise = new Promise(resolve => setTimeout(resolve, entranceDelay));
+  }
+}
+function setupTrain() {
+  gatePage = 5;
+  const scene = document.createElement('div');
+  scene.className = 'train-scene';
+  scene.setAttribute('aria-hidden', 'true');
+  scene.innerHTML = '<div class="train"><span class="smoke s1">💨</span>' +
+    '<span class="smoke s2">💨</span><span class="smoke s3">💨</span>' +
+    '🚂🚃🚃</div><div class="track"></div>';
+  document.body.append(scene);
+  gatePromise = new Promise(resolve => setTimeout(() => {
+    scene.remove();
+    resolve();
+  }, 3300));
 }
 function setupEnvelope() {
   gatePage = 7;
