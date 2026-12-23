@@ -755,6 +755,7 @@ let playing = false;      // video mode running
 let frozen = false;       // whole website frozen by Play/Pause
 let ended = false;        // final chapter finished → Play becomes Replay
 let waitingAnswer = false;
+let pageDone = false;     // chapter read finished → wait for Next (music keeps playing)
 let voiceMuted = false;
 let musicMuted = false;
 let noClicks = 0;
@@ -806,7 +807,12 @@ function goTo(i) {
   if (i === 8) resetNo();
   if (ended && i < 9) { ended = false; playing = true; musicResume(); }
   updatePlayBtn();
-  if (playing) {
+  if ((playing || pageDone) && !frozen) {
+    // Manual Next/Previous restarts the voice on the new page;
+    // background music never stopped.
+    playing = true;
+    pageDone = false;
+    updatePlayBtn();
     // Love-letter page: let the bunny pull the cloth away first
     if (i === 7) wait(1550, () => startNarration(i));
     else startNarration(i);
@@ -1101,24 +1107,16 @@ function pageFinished() {
     waitingAnswer = true;
     if (noClicks === 0) $('#note').textContent =
       pages[8].dataset.bn ? 'তোমার উত্তরের অপেক্ষায়… 💖' : 'Waiting for your answer… 💖';
-    return;
   }
   if (current === 9) {           // the end — music keeps looping
     ended = true;
-    playing = false;
     burstHearts();
-    updatePlayBtn();
-    return;
   }
-  const advance = () => {
-    // On the question page, don't rush away while she is typing
-    if (current === 1 && (document.activeElement === $('#q') || $('#q').value.trim())) {
-      wait(900, advance);
-      return;
-    }
-    goTo(current + 1);
-  };
-  wait(current === 1 ? 1000 : 700, advance);
+  // No auto-advance: the page stops here and waits for Next.
+  // Background music keeps playing the whole time.
+  playing = false;
+  pageDone = !ended;
+  updatePlayBtn();
 }
 function cancelNarration() {
   narrToken++;
@@ -1170,6 +1168,7 @@ function updatePlayBtn() {
 function startStory(fromPage) {
   started = true;
   ended = false;
+  pageDone = false;
   playing = true;
   frozen = false;
   document.body.classList.remove('frozen');
@@ -1207,6 +1206,7 @@ $('#readBtn').onclick = () => $('#startOverlay').classList.add('hidden');
 $('#playPause').onclick = () => {
   if (!started) startStory(current);
   else if (ended) startStory(0);
+  else if (pageDone) startStory(current);   // replay this page's voice
   else if (frozen) resumeAll();
   else freezeAll();
 };
