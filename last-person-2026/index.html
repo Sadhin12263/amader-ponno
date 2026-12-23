@@ -957,6 +957,52 @@ body.animating .gate{pointer-events:auto!important;opacity:1}
 .p6.active .card{animation:sproutBig 1.35s 2.15s cubic-bezier(.25,.85,.3,1.18) both}
 .p6.active .card::after{animation-delay:3.2s}
 
+/* ============================================================
+   v10 — tiger vs deer fight, cuter everything
+   ============================================================ */
+.deer{position:absolute;left:50%;bottom:0;font-size:clamp(4.2rem,15vw,7rem);
+  filter:drop-shadow(0 16px 18px rgba(30,20,50,.45));
+  animation:deerZigzag 3.1s cubic-bezier(.4,.05,.6,1) both}
+@keyframes deerZigzag{
+  0%{transform:translate(18%,24vh) rotate(5deg)}
+  14%{transform:translate(-52%,2vh) rotate(-7deg) scaleX(-1)}
+  28%{transform:translate(86%,-18vh) rotate(8deg)}
+  42%{transform:translate(-58%,-38vh) rotate(-6deg) scaleX(-1)}
+  54%{transform:translate(-50%,-52vh) rotate(0) scale(1.12)}
+  66%{transform:translate(70%,-72vh) rotate(14deg)}
+  82%{transform:translate(-30%,-94vh) rotate(-8deg) scaleX(-1)}
+  100%{transform:translate(-50%,-124vh) rotate(0)}}
+.tiger{animation:tigerChase 3.1s cubic-bezier(.4,.05,.6,1) both}
+@keyframes tigerChase{
+  0%{transform:translate(-118%,30vh) rotate(-6deg)}
+  14%{transform:translate(24%,12vh) rotate(7deg) scaleX(-1)}
+  28%{transform:translate(-124%,-8vh) rotate(-8deg)}
+  42%{transform:translate(26%,-28vh) rotate(6deg) scaleX(-1)}
+  54%{transform:translate(-50%,-50vh) rotate(0) scale(1.14)}
+  63%{transform:translate(-50%,-44vh) rotate(160deg) scale(1.05)}
+  74%{transform:translate(-90%,-58vh) rotate(320deg) scaleX(-1)}
+  88%{transform:translate(6%,-84vh) rotate(360deg)}
+  100%{transform:translate(-50%,-118vh) rotate(360deg)}}
+.fight-cloud{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(0);
+  font-size:clamp(3.4rem,12vw,5.6rem);opacity:0;
+  animation:fightBurst 1.15s 1.55s ease-out both}
+@keyframes fightBurst{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-18deg)}
+  35%{opacity:1;transform:translate(-50%,-50%) scale(1.5) rotate(10deg)}
+  65%{opacity:1;transform:translate(-50%,-54%) scale(1.25) rotate(-8deg)}
+  100%{opacity:0;transform:translate(-50%,-62%) scale(1.7) rotate(6deg)}}
+
+/* cuter: sparkle hearts pop around every card entrance */
+.page.active .card{box-shadow:0 0 0 4px rgba(248,221,233,.75),
+  0 0 44px rgba(238,143,182,.5),0 24px 50px rgba(90,50,90,.28)}
+.page .card::before{filter:drop-shadow(0 6px 10px rgba(201,79,120,.35))}
+.sticker{font-size:2.6rem!important;filter:drop-shadow(0 8px 12px rgba(120,50,90,.35))}
+.mascot{filter:drop-shadow(0 10px 14px rgba(90,50,90,.35))}
+.gate-hint{background:linear-gradient(90deg,#c94f78,#e2709c);
+  box-shadow:0 10px 26px rgba(201,79,120,.5)}
+.photo-frame{border-color:#f2b8c6;box-shadow:0 0 0 5px rgba(248,221,233,.8),
+  0 20px 42px rgba(201,79,120,.38)}
+
 </style>
 </head>
 <body>
@@ -1761,7 +1807,8 @@ function setupTiger() {
   const scene = document.createElement('div');
   scene.className = 'tiger-scene';
   scene.setAttribute('aria-hidden', 'true');
-  scene.innerHTML = '<div class="tiger">🐯</div>';
+  scene.innerHTML = '<div class="deer">🦌</div><div class="tiger">🐯</div>' +
+    '<div class="fight-cloud">💨✨💫</div>';
   document.body.append(scene);
   gatePromise = new Promise(resolve => setTimeout(() => {
     scene.remove();
