@@ -903,6 +903,60 @@ body.frozen .gate *,body.frozen .photo-frame{animation-play-state:paused!importa
   70%{transform:translate(-14px,10px) rotate(-3deg) scale(1.01)}
   100%{opacity:1;transform:translate(0,0) rotate(0);filter:blur(0)}}
 
+/* ============================================================
+   v9 — plane crash + parachute dummy, zigzag tiger, button lock
+   ============================================================ */
+body.animating footer,body.animating header,body.animating #panel,
+body.animating .lang,body.animating .page .btn,body.animating .yesbox,
+body.animating #nobox{pointer-events:none!important;opacity:.55}
+body.animating .gate{pointer-events:auto!important;opacity:1}
+
+/* ch.1: plane flies in, crashes with smoke, dummy parachutes the card down */
+.plane-scene,.tiger-scene{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+.plane{position:absolute;top:9%;left:0;font-size:clamp(4rem,14vw,7rem);
+  filter:drop-shadow(0 14px 16px rgba(30,20,50,.4));
+  animation:planeCrash 2.1s cubic-bezier(.3,.05,.6,1) both}
+@keyframes planeCrash{
+  0%{transform:translateX(-30vw) translateY(0) rotate(4deg)}
+  38%{transform:translateX(34vw) translateY(-14px) rotate(-3deg)}
+  52%{transform:translateX(52vw) translateY(6px) rotate(16deg)}
+  68%{transform:translateX(74vw) translateY(52px) rotate(38deg)}
+  100%{transform:translateX(125vw) translateY(150px) rotate(58deg)}}
+.plane-smoke{position:absolute;left:-58%;top:8%;font-size:.5em;opacity:0;
+  animation:planeSmoke 1.5s .75s ease-out both}
+@keyframes planeSmoke{
+  0%{opacity:0;transform:scale(.4)}
+  30%{opacity:1;transform:scale(1.25)}
+  100%{opacity:.85;transform:scale(2) translateX(-30px)}}
+.parachute{position:absolute;left:50%;top:0;text-align:center;line-height:.92;
+  animation:chuteDown 2.9s .75s cubic-bezier(.3,.6,.4,1) both}
+.parachute .chute{display:block;font-size:clamp(4.6rem,16vw,7.5rem)}
+.parachute .dummy{display:block;font-size:clamp(2.6rem,9vw,4rem);margin-top:-.35em}
+@keyframes chuteDown{
+  0%{opacity:0;transform:translate(-50%,-24vh) rotate(-9deg)}
+  18%{opacity:1}
+  42%{transform:translate(-72%,14vh) rotate(8deg)}
+  66%{transform:translate(-30%,30vh) rotate(-7deg)}
+  86%{transform:translate(-56%,42vh) rotate(4deg)}
+  100%{opacity:0;transform:translate(-50%,50vh) rotate(0) scale(.92)}}
+.p0.active .card{animation:cardDropped 1.15s 2.55s cubic-bezier(.25,.85,.3,1.2) both}
+
+/* ch.7: tiger runs zigzag from bottom to top, then the garden card sprouts */
+.tiger{position:absolute;left:50%;bottom:0;font-size:clamp(4.6rem,16vw,7.5rem);
+  filter:drop-shadow(0 16px 18px rgba(30,20,50,.45));
+  animation:tigerZigzag 3.1s cubic-bezier(.4,.05,.6,1) both}
+@keyframes tigerZigzag{
+  0%{transform:translate(-50%,26vh) rotate(-6deg)}
+  14%{transform:translate(-118%,8vh) rotate(7deg) scaleX(-1)}
+  28%{transform:translate(24%,-12vh) rotate(-8deg)}
+  42%{transform:translate(-122%,-32vh) rotate(6deg) scaleX(-1)}
+  56%{transform:translate(28%,-52vh) rotate(-7deg)}
+  70%{transform:translate(-116%,-70vh) rotate(8deg) scaleX(-1)}
+  84%{transform:translate(10%,-88vh) rotate(-5deg)}
+  100%{transform:translate(-50%,-118vh) rotate(0)}}
+.p6.active .card{animation:sproutBig 1.35s 2.15s cubic-bezier(.25,.85,.3,1.18) both}
+.p6.active .card::after{animation-delay:3.2s}
+
 </style>
 </head>
 <body>
@@ -1597,6 +1651,8 @@ for (let i = 0; i < 18; i++) {
 /* Arrow keys, space = play/pause, swipe */
 document.addEventListener('keydown', e => {
   if (document.activeElement === $('#q')) return;
+  if (document.body.classList.contains('animating') &&
+      (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) return;
   if (e.key === 'ArrowRight') goTo(current + 1);
   if (e.key === 'ArrowLeft') goTo(current - 1);
   if (e.key === 'Escape') togglePanel(false);
@@ -1605,7 +1661,8 @@ document.addEventListener('keydown', e => {
 let touchX = null;
 document.querySelector('main').addEventListener('touchstart', e => touchX = e.touches[0].clientX, { passive: true });
 document.querySelector('main').addEventListener('touchend', e => {
-  if (touchX === null || document.activeElement === $('#q')) return;
+  if (touchX === null || document.activeElement === $('#q') ||
+      document.body.classList.contains('animating')) return;
   const dx = e.changedTouches[0].clientX - touchX;
   if (Math.abs(dx) > 64) goTo(current + (dx < 0 ? 1 : -1));
   touchX = null;
@@ -1665,17 +1722,51 @@ function narrateAfterGate(i) {
   } else startNarration(i);
 }
 function setupGate(i) {
-  document.querySelectorAll('.gate,.train-scene').forEach(g => g.remove());
+  document.querySelectorAll('.gate,.train-scene,.plane-scene,.tiger-scene')
+    .forEach(g => g.remove());
   gatePromise = null; gatePage = -1;
+  if (i === 0) setupPlane();
   if (i === 7) setupEnvelope();
   if (i === 8) setupCurtain();
   if (i === 5) setupTrain();
+  if (i === 6) setupTiger();
   // Let the big entrance play before the voice starts
-  const entranceDelay = { 2: 1000, 3: 1300, 4: 750, 6: 1000, 9: 1100 }[i];
+  const entranceDelay = { 1: 950, 2: 1500, 3: 2100, 4: 1050, 9: 1500 }[i];
   if (entranceDelay) {
     gatePage = i;
     gatePromise = new Promise(resolve => setTimeout(resolve, entranceDelay));
   }
+  // Buttons stay locked while the animation plays
+  // (the envelope/curtain gate itself still takes taps).
+  document.body.classList.add('animating');
+  const unlock = () => { if (gatePage === i) document.body.classList.remove('animating'); };
+  if (gatePromise) gatePromise.then(unlock);
+  else setTimeout(unlock, 600);
+}
+function setupPlane() {
+  gatePage = 0;
+  const scene = document.createElement('div');
+  scene.className = 'plane-scene';
+  scene.setAttribute('aria-hidden', 'true');
+  scene.innerHTML = '<div class="plane">✈️<span class="plane-smoke">💨💥</span></div>' +
+    '<div class="parachute"><span class="chute">🪂</span><span class="dummy">🧍</span></div>';
+  document.body.append(scene);
+  gatePromise = new Promise(resolve => setTimeout(() => {
+    scene.remove();
+    resolve();
+  }, 3600));
+}
+function setupTiger() {
+  gatePage = 6;
+  const scene = document.createElement('div');
+  scene.className = 'tiger-scene';
+  scene.setAttribute('aria-hidden', 'true');
+  scene.innerHTML = '<div class="tiger">🐯</div>';
+  document.body.append(scene);
+  gatePromise = new Promise(resolve => setTimeout(() => {
+    scene.remove();
+    resolve();
+  }, 3200));
 }
 function setupTrain() {
   gatePage = 5;
